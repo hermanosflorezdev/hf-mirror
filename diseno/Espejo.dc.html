@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ventana emergente — espejo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0E1014}
+button{font-family:inherit;cursor:pointer}
+a{color:#4ADE9F}
+</style>
+</helmet>
+<div style="width: 480px; height: 940px; box-sizing: border-box; display: flex; flex-direction: column; background: #0E1014; color: #E8EAED; font-family: Inter, system-ui, sans-serif; border: 1px solid #262B35; border-radius: 12px; overflow: hidden">
+  <div style="height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding-left: 14px; background: #0A0C10; border-bottom: 1px solid #1F242D">
+    <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #4ADE9F"></span>
+      <span style="font-size: 13px; font-weight: 600; white-space: nowrap">[Modelo del teléfono]</span>
+      <span style="font-size: 11px; color: #9AA3B2; padding: 3px 8px; border-radius: 6px; background: #1A1E26; white-space: nowrap">60 fps · 38 ms</span>
+    </div>
+    <div style="display: flex">
+      <button aria-label="Siempre encima" aria-pressed="true" style="width: 40px; height: 40px; border: 0; background: transparent; color: #4ADE9F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4h6l-1 6 4 4H6l4-4zM12 14v7"></path></svg></button>
+      <button aria-label="Minimizar" style="width: 40px; height: 40px; border: 0; background: transparent; color: #9AA3B2"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" aria-hidden="true"><path d="M1 6h10"></path></svg></button>
+      <button aria-label="Cerrar ventana del teléfono" style="width: 40px; height: 40px; border: 0; background: transparent; color: #9AA3B2"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"></path></svg></button>
+    </div>
+  </div>
+  <div style="flex-grow: 1; display: flex; gap: 12px; padding: 12px">
+    <div style="width: 392px; height: 850px; flex-shrink: 0; border-radius: 22px; background: #16283A; box-sizing: border-box; padding: 14px 22px 10px; display: flex; flex-direction: column; overflow: hidden">
+      <div style="font-size: 12px; font-weight: 600; color: #DCE6F0">13:23</div>
+      <div style="padding-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <div style="font-size: 72px; font-weight: 300; letter-spacing: -0.03em; color: #F2F6FA">13:23</div>
+        <div style="font-size: 14px; color: #B9C7D6">jueves, 3 de diciembre</div>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 12px; padding-bottom: 28px">
+        <sc-for list="{{apps}}" as="a" hint-placeholder-count="8">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+            <div style="width: 56px; height: 56px; border-radius: 18px; background: {{a.color}}"></div>
+            <span style="font-size: 11px; color: #DCE6F0">{{a.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px 10px; border-radius: 26px; background: #22374D">
+        <div style="justify-self: center; width: 52px; height: 52px; border-radius: 17px; background: #4ADE9F"></div>
+        <div style="justify-self: center; width: 52px; height: 52px; border-radius: 17px; background: #6EA8FF"></div>
+        <div style="justify-self: center; width: 52px; height: 52px; border-radius: 17px; background: #F5B44A"></div>
+        <div style="justify-self: center; width: 52px; height: 52px; border-radius: 17px; background: #C9A2FF"></div>
+      </div>
+      <div style="align-self: center; width: 120px; height: 4px; border-radius: 4px; background: #DCE6F0; margin-top: 16px"></div>
+    </div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; border-radius: 14px; background: #14171D">
+      <button aria-label="Atrás" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button aria-label="Inicio" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle></svg></button>
+      <button aria-label="Apps recientes" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg></button>
+      <div style="width: 28px; height: 1px; background: #262B35; margin: 6px 0"></div>
+      <button aria-label="Subir volumen" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg></button>
+      <button aria-label="Bajar volumen" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"></path></svg></button>
+      <button aria-label="Girar pantalla" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"></path></svg></button>
+      <button aria-label="Captura de pantalla" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+      <a href="Soltar.dc.html" aria-label="Enviar archivo al teléfono" style="width: 44px; height: 44px; border-radius: 10px; color: #C9CED6; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"></path></svg></a>
+      <button aria-label="Pantalla completa" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #C9CED6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+      <div style="width: 28px; height: 1px; background: #262B35; margin: 6px 0"></div>
+      <a href="Grabando.dc.html" aria-label="Grabar pantalla" style="width: 44px; height: 44px; border-radius: 12px; background: #24171A; display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FF5A5F"></span></a>
+      <span style="font-size: 10px; color: #9AA3B2">Grabar</span>
+      <div style="flex-grow: 1"></div>
+      <a href="Ajustes.dc.html" aria-label="Ajustes" style="width: 44px; height: 44px; border-radius: 10px; color: #9AA3B2; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      apps: [
+        { name: 'Cámara', color: '#3A4F66' }, { name: 'Galería', color: '#E07A5F' },
+        { name: 'Mensajes', color: '#6EA8FF' }, { name: 'Reloj', color: '#3A4F66' },
+        { name: 'Notas', color: '#F5B44A' }, { name: 'Música', color: '#C9A2FF' },
+        { name: 'Mapas', color: '#4ADE9F' }, { name: 'Ajustes', color: '#7C8796' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+name: hf_core
+description: Núcleo nativo de HF Mirror (ADB, protocolo scrcpy, video en GPU).
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      windows:
+        pluginClass: HfCorePluginCApi

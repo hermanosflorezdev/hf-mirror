@@ -1,0 +1,107 @@
+# ── Flutter / Dart ─────────────────────────────────────────────
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+**/windows/flutter/ephemeral/
+**/doc/api/
+*.symbols
+*.map.json
+
+# ── C++ / CMake / Visual Studio ────────────────────────────────
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+[Rr]elease[Ww]ith[Dd]eb[Ii]nfo/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CMakeUserPresets.json
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.iobj
+*.ipdb
+*.lib
+*.exp
+*.tlog
+*.lastbuildstate
+*.VC.db
+*.VC.opendb
+*.sdf
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# ── Binarios (se descargan con scripts/setup.ps1) ─────────────
+*.exe
+*.dll
+*.dmp
+*.zip
+*.7z
+
+# ── Terceros: solo se versiona la lista de versiones y el dex propio
+third_party/*
+!third_party/VERSIONES.md
+!third_party/reloj/
+third_party/reloj/*
+!third_party/reloj/hf-reloj.dex
+
+# ── Instalador (Inno Setup) ────────────────────────────────────
+installer/Output/
+installer/salida/
+installer/simbolos/
+installer/licencias/
+
+# ── Prototipos y pruebas de latencia (Fase 0, no se publican) ──
+spike/
+
+# ── Secretos y firmas ──────────────────────────────────────────
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+.env
+.env.*
+local.properties
+key.properties
+*.keystore
+*.jks
+
+# ── Editores ───────────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+.history/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Salidas de la app y registros ──────────────────────────────
+*.mp4
+*.mkv
+*.log
+logs/
+*.class
+*.pyc
+__pycache__/
+
+# ── Restos sueltos ─────────────────────────────────────────────
+/index.html

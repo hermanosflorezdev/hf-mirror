@@ -1,0 +1,93 @@
+name: Compilar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Solo lectura: el flujo no usa secretos ni publica nada.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  pruebas:
+    name: Análisis y pruebas
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Dependencias de Dart
+        working-directory: app
+        run: flutter pub get
+
+      - name: Analizar
+        working-directory: app
+        run: flutter analyze --no-fatal-infos
+
+      - name: Pruebas
+        working-directory: app
+        run: flutter test
+
+  instalador:
+    name: Compilar e instalador
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Caché de dependencias de terceros
+        uses: actions/cache@v4
+        with:
+          path: third_party/_descargas
+          key: terceros-${{ hashFiles('scripts/setup.ps1') }}
+
+      - name: Descargar dependencias (versiones fijas, SHA-256)
+        shell: pwsh
+        run: ./scripts/setup.ps1
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Compilar la app y crear el instalador
+        shell: pwsh
+        run: ./installer/crear.ps1 -Notas "- Compilación automática $env:GITHUB_SHA"
+
+      - name: Subir instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: HFMirror-Setup
+          path: |
+            installer/salida/HFMirror-Setup-*.exe
+            installer/salida/version.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Subir símbolos de depuración
+        uses: actions/upload-artifact@v4
+        with:
+          name: simbolos
+          path: installer/simbolos/
+          retention-days: 30
