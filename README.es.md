@@ -116,7 +116,7 @@ landing/             Sitio web estático (hfmirror.hermanosflorez.com)
 
 ## Contribuir
 
-Las contribuciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un *pull request*. Para reportar una vulnerabilidad, sigue [SECURITY.md](SECURITY.md) y no abras un *issue* público.
+Las contribuciones son bienvenidas. Lee [CONTRIBUTING.es.md](CONTRIBUTING.es.md) antes de abrir un *pull request*. Para reportar una vulnerabilidad, sigue [SECURITY.es.md](SECURITY.es.md) y no abras un *issue* público.
 
 Mantenido por Hernan Florez ([@hernanflorezs](https://github.com/hernanflorezs)).
 
