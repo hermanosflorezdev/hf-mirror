@@ -73,7 +73,7 @@ bool PhoneSession::DragBegin(const std::vector<std::wstring>& f) {
     if (a.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) dirs = true;
     else total += (ULONGLONG)a.nFileSizeHigh << 32 | a.nFileSizeLow;
   }
-  std::wstring info = std::to_wstring(f.size()) + (f.size() == 1 ? L" archivo" : L" archivos");
+  std::wstring info = std::to_wstring(f.size()) + (f.size() == 1 ? T(L" archivo", L" file") : T(L" archivos", L" files"));
   if (!dirs) {
     wchar_t b[32];
     if (total >= 1048576) swprintf_s(b, L" · %llu MB", total / 1048576);
@@ -145,7 +145,7 @@ void PhoneSession::PickFiles(HWND h) {
   if (picking_ || FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&d)))) return;
   picking_ = true;
   d->SetOptions(FOS_ALLOWMULTISELECT | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST);
-  d->SetTitle(L"Enviar archivos al teléfono");
+  d->SetTitle(T(L"Enviar archivos al teléfono", L"Send files to the phone"));
   ComPtr<IShellItemArray> a;
   std::vector<std::wstring> f;
   if (SUCCEEDED(d->Show(h)) && SUCCEEDED(d->GetResults(&a))) {

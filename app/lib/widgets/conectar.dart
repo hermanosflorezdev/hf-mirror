@@ -5,6 +5,7 @@ import '../services/emparejar.dart';
 import '../services/telefonos.dart';
 import '../theme/tema.dart';
 import 'comunes.dart';
+import '../l10n/idioma.dart';
 
 /// Botones en fila para elegir una opción.
 class Selector<T> extends StatelessWidget {
@@ -118,18 +119,20 @@ class _PintorQr extends CustomPainter {
   bool shouldRepaint(_PintorQr o) => o.texto != texto;
 }
 
-const _pasosUsb = [
-  ('Activa Opciones de desarrollador', 'Ajustes › Acerca del teléfono › toca 7 veces «Número de compilación».'),
-  ('Activa Depuración USB', 'Ajustes › Sistema › Opciones de desarrollador › Depuración USB.'),
-  ('Conecta el cable', 'Usa un cable de datos (no solo de carga) y acepta el permiso en el teléfono.'),
+List<(String, String)> get _pasosUsb => [
+  (tr('Activa Opciones de desarrollador'), tr('Ajustes › Acerca del teléfono › toca 7 veces «Número de compilación».')),
+  (tr('Activa Depuración USB'), tr('Ajustes › Sistema › Opciones de desarrollador › Depuración USB.')),
+  (tr('Conecta el cable'), tr('Usa un cable de datos (no solo de carga) y acepta el permiso en el teléfono.')),
 ];
-const _pasosWifi = [
-  ('Usa la misma red Wi-Fi', 'El PC y el teléfono deben estar en la misma red. No hace falta internet.'),
+List<(String, String)> get _pasosWifi => [
+  (tr('Usa la misma red Wi-Fi'), tr('El PC y el teléfono deben estar en la misma red. No hace falta internet.')),
   (
-    'Activa Depuración inalámbrica',
-    'Ajustes › Opciones de desarrollador › Depuración inalámbrica. Si no ves esas opciones, toca 7 veces el número de compilación en «Acerca del teléfono».',
+    tr('Activa Depuración inalámbrica'),
+    tr(
+      'Ajustes › Opciones de desarrollador › Depuración inalámbrica. Si no ves esas opciones, toca 7 veces el número de compilación en «Acerca del teléfono».',
+    ),
   ),
-  ('Escanea este código', 'Dentro de Depuración inalámbrica, toca «Vincular dispositivo con código QR».'),
+  (tr('Escanea este código'), tr('Dentro de Depuración inalámbrica, toca «Vincular dispositivo con código QR».')),
 ];
 
 Widget _paso(int i, (String, String) p) => Tarjeta(
@@ -210,10 +213,10 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
   });
 
   (String, Color) get _estado => switch (_e!.paso) {
-    PasoQr.esperando => ('Esperando que escanees el código…', C.menta),
-    PasoQr.vinculando => ('Vinculando…', C.aviso),
-    PasoQr.conectando => ('Conectando…', C.aviso),
-    PasoQr.listo => ('¡Conectado!', C.menta),
+    PasoQr.esperando => (tr('Esperando que escanees el código…'), C.menta),
+    PasoQr.vinculando => (tr('Vinculando…'), C.aviso),
+    PasoQr.conectando => (tr('Conectando…'), C.aviso),
+    PasoQr.listo => (tr('¡Conectado!'), C.menta),
     PasoQr.error => (_e!.error, C.aviso),
   };
 
@@ -272,7 +275,7 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
                 ),
                 if (_e!.paso == PasoQr.error) ...[
                   const SizedBox(height: 10),
-                  Boton('Intentar de nuevo', alPulsar: () => setState(_nuevo)),
+                  Boton(tr('Intentar de nuevo'), alPulsar: () => setState(_nuevo)),
                 ],
               ],
             ),
@@ -284,7 +287,7 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () => setState(() => _manual = true),
-              child: const Text('¿No puedes escanear? Usa un código de 6 números', style: TextStyle(color: C.menta)),
+              child: Text(tr('¿No puedes escanear? Usa un código de 6 números'), style: TextStyle(color: C.menta)),
             ),
           )
         else
@@ -294,8 +297,10 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'En Depuración inalámbrica toca «Vincular dispositivo con código de sincronización» y copia aquí los dos datos que salen.',
+                Text(
+                  tr(
+                    'En Depuración inalámbrica toca «Vincular dispositivo con código de sincronización» y copia aquí los dos datos que salen.',
+                  ),
                   style: TextStyle(fontSize: 13, height: 1.5, color: C.texto2),
                 ),
                 const SizedBox(height: 12),
@@ -303,10 +308,10 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    _campo(_destino, 'Dirección IP y puerto', 220),
-                    _campo(_codigo, 'Código', 120),
+                    _campo(_destino, tr('Dirección IP y puerto'), 220),
+                    _campo(_codigo, tr('Código'), 120),
                     Boton(
-                      'Vincular',
+                      tr('Vincular'),
                       principal: true,
                       alPulsar: ocupado ? null : () => _e!.conCodigo(_destino.text, _codigo.text),
                     ),
@@ -316,17 +321,19 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
             ),
           ),
         const SizedBox(height: 8),
-        const Text(
-          'Android 11 o superior. En uno más antiguo, conecta el cable una vez y usa Herramientas › Sin cable. '
-          'Si Windows pregunta, permite a adb usar redes privadas.',
-          style: TextStyle(fontSize: 12, height: 1.5, color: C.texto2),
+        Text(
+          tr(
+            'Android 11 o superior. En uno más antiguo, conecta el cable una vez y usa Herramientas › Sin cable. '
+            'Si Windows pregunta, permite a adb usar redes privadas.',
+          ),
+          style: const TextStyle(fontSize: 12, height: 1.5, color: C.texto2),
         ),
         for (final w in widget.s.ajustes.wifi.values)
           if (!widget.s.conectados.any((t) => t.serial == '${w.ip}:5555'))
             Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
-                'Buscando ${w.nombre} en ${w.ip}… Se conecta solo si está en la red.',
+                tr('Buscando {nombre} en {ip}… Se conecta solo si está en la red.', {'nombre': w.nombre, 'ip': w.ip}),
                 style: const TextStyle(fontSize: 13, color: C.texto2),
               ),
             ),
@@ -337,11 +344,7 @@ class _FormasDeConectarState extends State<FormasDeConectar> {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Selector<bool>(
-        const [(false, 'Con cable USB', Iconos.usb), (true, 'Por Wi-Fi', Iconos.wifi)],
-        _wifi,
-        _elegir,
-      ),
+      Selector<bool>([(false, tr('Con cable USB'), Iconos.usb), (true, tr('Por Wi-Fi'), Iconos.wifi)], _wifi, _elegir),
       const SizedBox(height: 20),
       if (_wifi)
         _porWifi()
@@ -355,11 +358,8 @@ Future<void> agregarTelefono(BuildContext context, Telefonos s) => showDialog<vo
   context: context,
   builder: (ctx) => AlertDialog(
     backgroundColor: C.noche,
-    title: const Text('Agregar teléfono', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-    content: SizedBox(
-      width: 700,
-      child: SingleChildScrollView(child: FormasDeConectar(s, wifi: true)),
-    ),
-    actions: [Boton('Cerrar', principal: true, alPulsar: () => Navigator.pop(ctx))],
+    title: Text(tr('Agregar teléfono'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+    content: SizedBox(width: 700, child: SingleChildScrollView(child: FormasDeConectar(s, wifi: true))),
+    actions: [Boton(tr('Cerrar'), principal: true, alPulsar: () => Navigator.pop(ctx))],
   ),
 );

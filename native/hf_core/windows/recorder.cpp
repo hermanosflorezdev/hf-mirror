@@ -1,4 +1,5 @@
 #include "recorder.h"
+#include "prefs.h"
 #include <objbase.h>
 #include <shlobj.h>
 #include <algorithm>
@@ -146,7 +147,7 @@ int Recorder::Seconds() const {
 }
 
 bool Recorder::OpenFile(const Pkt& p) {
-  path_ = FreeName(base_ + (part_ ? " parte " + std::to_string(part_ + 1) : ""), mkv_ ? ".mkv" : ".mp4");
+  path_ = FreeName(base_ + (part_ ? std::string(TA(" parte ", " part ")) + std::to_string(part_ + 1) : ""), mkv_ ? ".mkv" : ".mp4");
   part_++;
   if (avformat_alloc_output_context2(&fc_, nullptr, mkv_ ? "matroska" : "mp4", path_.c_str()) < 0) return false;
   auto extra = [](AVStream* s, const std::vector<uint8_t>& d) {
@@ -275,6 +276,6 @@ void Recorder::Run() {
     last_wall_ = p.wall;
   }
   CloseFile(paused_dur >= 0 ? paused_dur : NowUs() - last_wall_);
-  if (failed_) done_("", "No se pudo guardar el video. Revisa el espacio libre del disco.");
+  if (failed_) done_("", TA("No se pudo guardar el video. Revisa el espacio libre del disco.", "Couldn't save the video. Check the free disk space."));
 }
 }  // namespace hf

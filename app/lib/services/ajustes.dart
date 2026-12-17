@@ -1,13 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../l10n/idioma.dart';
+
 enum Calidad {
   fluido('Fluido', '60 fps · 720p', 720, 60, 5000000),
   equilibrado('Equilibrado', '60 fps · 1080p', 1080, 60, 8000000),
   maxima('Máxima', '120 fps · nativa', 0, 120, 16000000);
 
-  const Calidad(this.nombre, this.detalle, this.ladoCorto, this.fps, this.bitrate);
-  final String nombre, detalle;
+  const Calidad(this._nombre, this._detalle, this.ladoCorto, this.fps, this.bitrate);
+  final String _nombre, _detalle;
+  String get nombre => tr(_nombre);
+  String get detalle => tr(_detalle);
   final int ladoCorto, fps, bitrate;
 }
 
@@ -19,8 +23,9 @@ enum Accion {
   atras('Atrás', 0x100 | 0x42),
   completa('Pantalla completa', 0x7A);
 
-  const Accion(this.nombre, this.normal);
-  final String nombre;
+  const Accion(this._nombre, this.normal);
+  final String _nombre;
+  String get nombre => tr(_nombre);
   final int normal;
 }
 
@@ -38,14 +43,14 @@ String textoAtajo(int c) {
 String? errorAtajo(int c, Accion para, List<int> actuales) {
   final vk = c & 0xFF, ctrl = c & 0x100 != 0;
   final funcion = vk >= 0x70 && vk <= 0x7B, letra = vk >= 0x41 && vk <= 0x5A, numero = vk >= 0x30 && vk <= 0x39;
-  if (!funcion && !letra && !numero) return 'Usa una letra, un número o F1 a F12.';
-  if (vk == 0x79) return 'F10 la usa Windows.';
-  if (!funcion && !ctrl) return 'Las letras y números necesitan Ctrl.';
+  if (!funcion && !letra && !numero) return tr('Usa una letra, un número o F1 a F12.');
+  if (vk == 0x79) return tr('F10 la usa Windows.');
+  if (!funcion && !ctrl) return tr('Las letras y números necesitan Ctrl.');
   if (ctrl && const [0x41, 0x43, 0x56, 0x58, 0x5A].contains(vk)) {
-    return '${textoAtajo(c)} se usa para copiar, pegar o deshacer.';
+    return tr('{atajo} se usa para copiar, pegar o deshacer.', {'atajo': textoAtajo(c)});
   }
   for (final a in Accion.values) {
-    if (a != para && actuales[a.index] == c) return 'Ya se usa para «${a.nombre}».';
+    if (a != para && actuales[a.index] == c) return tr('Ya se usa para «{accion}».', {'accion': a.nombre});
   }
   return null;
 }
@@ -58,6 +63,7 @@ class Ajustes {
   bool toques = true, audio = true;
   bool controlar = true, portapapeles = true, apagar = false, despierto = true, historial = true;
   bool abrirAlConectar = true, encima = true, conWindows = false, buscarVersion = true;
+  Idioma idioma = Idioma.auto;
   List<int> atajos = [for (final a in Accion.values) a.normal];
 
   /// Teléfonos con Wi-Fi activado: serial de fábrica → (ip, nombre).
@@ -99,6 +105,7 @@ class Ajustes {
     encima = b('encima', encima);
     conWindows = b('conWindows', conWindows);
     buscarVersion = b('buscarVersion', buscarVersion);
+    idioma = Idioma.values.where((i) => i.name == j['idioma']).firstOrNull ?? idioma;
     final l = j['atajos'];
     if (l is List && l.length == Accion.values.length && l.every((x) => x is int)) {
       final c = l.cast<int>();
@@ -131,7 +138,12 @@ class Ajustes {
           'ladoCorto': ladoCorto, 'fps': fps, 'bitrate': bitrate, 'h265': h265, 'mkv': mkv, 'carpeta': carpeta, //
           'toques': toques, 'audio': audio, 'controlar': controlar, 'portapapeles': portapapeles,
           'apagar': apagar, 'despierto': despierto, 'historial': historial,
-          'abrirAlConectar': abrirAlConectar, 'encima': encima, 'conWindows': conWindows, 'buscarVersion': buscarVersion, 'atajos': atajos,
+          'abrirAlConectar': abrirAlConectar,
+          'encima': encima,
+          'conWindows': conWindows,
+          'buscarVersion': buscarVersion,
+          'atajos': atajos,
+          'idioma': idioma.name,
           'wifi': {
             for (final e in wifi.entries) e.key: {'ip': e.value.ip, 'nombre': e.value.nombre},
           },

@@ -14,6 +14,12 @@ bool RecordMkv();
 int ShortcutFor(int combo);   // KEY_* o -1; combo = tecla virtual + bits de Ctrl y Shift
 std::wstring ShortcutText(int key);
 
+// Idioma de los textos nativos. Empieza con el de Windows; la app lo cambia con SetEnglish.
+void SetEnglish(bool on);
+bool English();
+inline const wchar_t* T(const wchar_t* es, const wchar_t* en) { return English() ? en : es; }
+inline const char* TA(const char* es, const char* en) { return English() ? en : es; }
+
 // Dialogos, bandeja y arranque con Windows.
 std::string PickFolder(HWND owner, const std::wstring& title);
 std::vector<std::string> PickApk(HWND owner);

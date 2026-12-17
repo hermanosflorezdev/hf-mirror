@@ -9,6 +9,7 @@ import '../services/transferencias.dart';
 import '../theme/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/conectar.dart';
+import '../l10n/idioma.dart';
 
 const _accesos = [
   ('Descargas', '/sdcard/Download'),
@@ -144,14 +145,14 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
     String gb(int b) => '${(b / 1e9).round()} GB';
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Archivos', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+              Text(tr('Archivos'), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
               SizedBox(height: 4),
               Text(
-                'Arrastra de un lado al otro o usa las flechas. Todo es local, sin internet.',
+                tr('Arrastra de un lado al otro o usa las flechas. Todo es local, sin internet.'),
                 style: TextStyle(fontSize: 13, color: C.texto2),
               ),
             ],
@@ -159,7 +160,10 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
         ),
         if (e != null && t != null) ...[
           const SizedBox(width: 16),
-          Text('${t!.titulo}: ${gb(e.$1)} libres de ${gb(e.$2)}', style: const TextStyle(fontSize: 12, color: C.texto2)),
+          Text(
+            '${t!.titulo}: ${tr('{libre} libres de {total}', {'libre': gb(e.$1), 'total': gb(e.$2)})}',
+            style: const TextStyle(fontSize: 12, color: C.texto2),
+          ),
           const SizedBox(width: 10),
           SizedBox(width: 120, child: Barra(e.$2 == 0 ? 0 : 1 - e.$1 / e.$2, C.menta)),
         ],
@@ -215,7 +219,7 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Subir una carpeta',
+                        tooltip: tr('Subir una carpeta'),
                         constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
                         onPressed: subir,
                         icon: Opacity(
@@ -229,15 +233,15 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
                 ?extra,
                 Expanded(
                   child: !pc && t == null
-                      ? const _Aviso('Conecta el teléfono para ver sus archivos')
+                      ? _Aviso(tr('Conecta el teléfono para ver sus archivos'))
                       : cargando
                       ? const Center(
                           child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)),
                         )
                       : lista == null
-                      ? const _Aviso('No se puede abrir esta carpeta')
+                      ? _Aviso(tr('No se puede abrir esta carpeta'))
                       : lista.isEmpty
-                      ? const _Aviso('Carpeta vacía')
+                      ? _Aviso(tr('Carpeta vacía'))
                       : ListView.builder(
                           itemCount: lista.length,
                           itemExtent: 52,
@@ -261,7 +265,7 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                   child: Text(
-                                    lleva.length == 1 ? e.nombre : '${lleva.length} elementos',
+                                    lleva.length == 1 ? e.nombre : tr('{n} elementos', {'n': lleva.length}),
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -339,7 +343,7 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
               children: [
                 _panel(
                   pc: true,
-                  titulo: 'Este PC',
+                  titulo: tr('Este PC'),
                   ruta: s.carpetaPc,
                   lista: _pc,
                   cargando: _cargaPc,
@@ -353,13 +357,13 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       _flecha(
-                        'Enviar seleccionados al teléfono',
+                        tr('Enviar seleccionados al teléfono'),
                         true,
                         t == null || selPc.isEmpty ? null : () => _enviar(selPc.toList()),
                       ),
                       const SizedBox(height: 12),
                       _flecha(
-                        'Copiar seleccionados al PC',
+                        tr('Copiar seleccionados al PC'),
                         false,
                         t == null || selTel.isEmpty || s.carpetaPc.isEmpty ? null : () => _traer(selTel.toList()),
                       ),
@@ -368,8 +372,8 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
                 ),
                 _panel(
                   pc: false,
-                  titulo: t?.titulo ?? 'Teléfono',
-                  ruta: _carpetaTel.replaceFirst('/sdcard', 'Almacenamiento interno').replaceAll('/', ' › '),
+                  titulo: t?.titulo ?? tr('Teléfono'),
+                  ruta: _carpetaTel.replaceFirst('/sdcard', tr('Almacenamiento interno')).replaceAll('/', ' › '),
                   lista: _tel,
                   cargando: _cargaTel,
                   sel: _selTel,
@@ -394,7 +398,7 @@ class _PantallaArchivosState extends State<PantallaArchivos> {
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
-                                n,
+                                tr(n),
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
@@ -522,15 +526,15 @@ class PanelTransferencias extends StatelessWidget {
   final Transferencias t;
 
   (String, Color) _estado(Transferencia x) => switch (x.estado) {
-    EstadoT.espera => ('En espera', C.texto2),
+    EstadoT.espera => (tr('En espera'), C.texto2),
     EstadoT.copiando => (
       '${(x.fraccion * 100).round()} %${x.velocidad > 0 ? ' · ${tamano(x.velocidad.round())}/s' : ''}',
       const Color(0xFFC9CED6),
     ),
-    EstadoT.instalando => ('Instalando…', const Color(0xFFC9CED6)),
-    EstadoT.listo => (x.apk ? 'Instalada' : 'Listo', C.menta),
+    EstadoT.instalando => (tr('Instalando…'), const Color(0xFFC9CED6)),
+    EstadoT.listo => (x.apk ? tr('Instalada') : tr('Listo'), C.menta),
     EstadoT.error => (x.motivo, const Color(0xFFFF8A8E)),
-    EstadoT.cancelado => ('Cancelado', C.texto2),
+    EstadoT.cancelado => (tr('Cancelado'), C.texto2),
   };
 
   Widget _fila(Transferencia x) {
@@ -544,7 +548,10 @@ class PanelTransferencias extends StatelessWidget {
             child: Text(x.nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13)),
           ),
           const SizedBox(width: 16),
-          Text(x.alTelefono ? 'PC → Teléfono' : 'Teléfono → PC', style: const TextStyle(fontSize: 12, color: C.texto2)),
+          Text(
+            x.alTelefono ? tr('PC → Teléfono') : tr('Teléfono → PC'),
+            style: const TextStyle(fontSize: 12, color: C.texto2),
+          ),
           const SizedBox(width: 16),
           if (x.estado != EstadoT.error)
             Expanded(flex: 2, child: Barra(x.fraccion, x.alTelefono ? C.menta : const Color(0xFF6EA8FF))),
@@ -563,7 +570,7 @@ class PanelTransferencias extends StatelessWidget {
             width: 44,
             child: x.activa
                 ? IconButton(
-                    tooltip: 'Cancelar',
+                    tooltip: tr('Cancelar'),
                     onPressed: () => t.cancelar(x),
                     icon: const Trazo('<path d="M5 5l14 14M19 5L5 19"/>', tam: 12),
                   )
@@ -598,23 +605,23 @@ class PanelTransferencias extends StatelessWidget {
                   Expanded(
                     child: Text(
                       t.lista.any((x) => x.activa)
-                          ? 'Transferencias · faltan ${t.lista.where((x) => x.activa).length}'
-                          : 'Transferencias',
+                          ? tr('Transferencias · faltan {n}', {'n': t.lista.where((x) => x.activa).length})
+                          : tr('Transferencias'),
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                   ),
                   if (t.lista.any((x) => !x.activa))
                     TextButton(
                       onPressed: t.limpiar,
-                      child: const Text('Limpiar lista', style: TextStyle(fontSize: 13, color: C.texto2)),
+                      child: Text(tr('Limpiar lista'), style: TextStyle(fontSize: 13, color: C.texto2)),
                     ),
                 ],
               ),
             ),
             if (l.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(bottom: 10),
-                child: Text('Aún no has copiado nada', style: TextStyle(fontSize: 13, color: C.texto2)),
+                child: Text(tr('Aún no has copiado nada'), style: TextStyle(fontSize: 13, color: C.texto2)),
               )
             else
               ConstrainedBox(

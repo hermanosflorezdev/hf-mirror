@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/grabaciones.dart';
 import '../theme/tema.dart';
 import '../widgets/comunes.dart';
+import '../l10n/idioma.dart';
 
 /// Pantalla 6: galería de grabaciones.
 class PantallaGrabaciones extends StatefulWidget {
@@ -31,9 +32,12 @@ class _PantallaGrabacionesState extends State<PantallaGrabaciones> {
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Grabaciones', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+          Text(tr('Grabaciones'), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('Se guardan en ${widget.grabaciones.carpeta}', style: const TextStyle(fontSize: 13, color: C.texto2)),
+          Text(
+            tr('Se guardan en {carpeta}', {'carpeta': widget.grabaciones.carpeta}),
+            style: const TextStyle(fontSize: 13, color: C.texto2),
+          ),
         ],
       ),
       Row(
@@ -46,7 +50,7 @@ class _PantallaGrabacionesState extends State<PantallaGrabaciones> {
               onChanged: (v) => setState(() => _buscar = v.toLowerCase()),
               style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
-                hintText: 'Buscar grabación',
+                hintText: tr('Buscar grabación'),
                 hintStyle: const TextStyle(fontSize: 14, color: C.texto2),
                 filled: true,
                 fillColor: C.grafito,
@@ -68,7 +72,7 @@ class _PantallaGrabacionesState extends State<PantallaGrabaciones> {
           ),
           const SizedBox(width: 12),
           Boton(
-            'Abrir carpeta',
+            tr('Abrir carpeta'),
             icono: const Trazo(Iconos.archivos, tam: 16),
             alPulsar: widget.grabaciones.abrirCarpeta,
           ),
@@ -79,7 +83,7 @@ class _PantallaGrabacionesState extends State<PantallaGrabaciones> {
 
   Widget _tarjeta(Grabacion g) => Semantics(
     button: true,
-    label: 'Reproducir ${g.nombre}',
+    label: tr('Reproducir {nombre}', {'nombre': g.nombre}),
     child: Material(
       color: C.grafito,
       clipBehavior: Clip.antiAlias,
@@ -131,7 +135,7 @@ class _PantallaGrabacionesState extends State<PantallaGrabaciones> {
               child: l.isEmpty
                   ? Center(
                       child: Text(
-                        _buscar.isEmpty ? 'Aún no hay grabaciones' : 'No hay grabaciones con ese nombre',
+                        _buscar.isEmpty ? tr('Aún no hay grabaciones') : tr('No hay grabaciones con ese nombre'),
                         style: const TextStyle(fontSize: 14, color: C.texto2),
                       ),
                     )

@@ -30,14 +30,25 @@ UninstallDisplayName=HF Mirror
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
+; Español si Windows está en español; inglés en cualquier otro idioma.
+ShowLanguageDialog=no
 CloseApplications=no
 RestartApplications=no
 
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
+[CustomMessages]
+en.Escritorio=Create a desktop shortcut
+es.Escritorio=Crear un acceso directo en el escritorio
+en.Abrir=Open HF Mirror
+es.Abrir=Abrir HF Mirror
+en.BorrarAjustes=Also delete your settings? Recordings and screenshots are not deleted.
+es.BorrarAjustes=¿Borrar también tus ajustes? Las grabaciones y capturas no se borran.
+
 [Tasks]
-Name: "escritorio"; Description: "Crear un acceso directo en el escritorio"
+Name: "escritorio"; Description: "{cm:Escritorio}"
 
 [InstallDelete]
 ; Restos de versiones anteriores que ya no se usan.
@@ -52,7 +63,7 @@ Name: "{autoprograms}\HF Mirror"; Filename: "{app}\hf_mirror.exe"
 Name: "{autodesktop}\HF Mirror"; Filename: "{app}\hf_mirror.exe"; Tasks: escritorio
 
 [Run]
-Filename: "{app}\hf_mirror.exe"; Description: "Abrir HF Mirror"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\hf_mirror.exe"; Description: "{cm:Abrir}"; Flags: nowait postinstall skipifsilent
 ; Al actualizar desde la app, se vuelve a abrir sola.
 Filename: "{app}\hf_mirror.exe"; Flags: nowait; Check: WizardSilent
 
@@ -122,7 +133,7 @@ begin
     CerrarTodo(ExpandConstant('{app}'));
     RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'HF Mirror');
     if not UninstallSilent then
-      if MsgBox('¿Borrar también tus ajustes? Las grabaciones y capturas no se borran.', mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
+      if MsgBox(CustomMessage('BorrarAjustes'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
         DelTree(ExpandConstant('{userappdata}\HF Mirror'), True, True, True);
   end;
 end;

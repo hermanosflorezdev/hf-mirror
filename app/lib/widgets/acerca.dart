@@ -7,19 +7,35 @@ import '../services/actualizaciones.dart';
 import '../services/telefonos.dart';
 import '../theme/tema.dart';
 import 'comunes.dart';
+import '../l10n/idioma.dart';
 
 /// Programas de otros que vienen dentro de la app.
 const creditos = [
-  ('scrcpy (servidor) 5.0.1', 'Romain Vimont y Genymobile · Apache 2.0', 'assets/licencias/scrcpy.txt', 'github.com/Genymobile/scrcpy'),
+  (
+    'scrcpy (servidor) 5.0.1',
+    'Romain Vimont y Genymobile · Apache 2.0',
+    'assets/licencias/scrcpy.txt',
+    'github.com/Genymobile/scrcpy',
+  ),
   (
     'FFmpeg 8.1.4',
     'Proyecto FFmpeg · LGPL 3 · enlazado dinámico, sin cambios: puedes reemplazar sus DLL',
     'assets/licencias/ffmpeg.txt',
     'ffmpeg.org · compilado por github.com/BtbN/FFmpeg-Builds',
   ),
-  ('ADB (platform-tools) 37.0.3', 'The Android Open Source Project · Apache 2.0', 'assets/licencias/adb.txt', 'android.googlesource.com'),
+  (
+    'ADB (platform-tools) 37.0.3',
+    'The Android Open Source Project · Apache 2.0',
+    'assets/licencias/adb.txt',
+    'android.googlesource.com',
+  ),
   ('Inter', 'The Inter Project Authors · SIL OFL 1.1', 'assets/fonts/Inter-OFL.txt', 'rsms.me/inter'),
-  ('Space Grotesk', 'Florian Karsten · SIL OFL 1.1', 'assets/fonts/SpaceGrotesk-OFL.txt', 'github.com/floriankarsten/space-grotesk'),
+  (
+    'Space Grotesk',
+    'Florian Karsten · SIL OFL 1.1',
+    'assets/fonts/SpaceGrotesk-OFL.txt',
+    'github.com/floriankarsten/space-grotesk',
+  ),
 ];
 
 Future<void> verAcerca(BuildContext context) => showDialog<void>(
@@ -43,12 +59,14 @@ Future<void> verAcerca(BuildContext context) => showDialog<void>(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Hecho por Hermanos Florez Dev S.A.S.\nTodo funciona en tu PC. La app no envía tus datos a ningún lado.',
+            Text(
+              tr(
+                'Hecho por Hermanos Florez Dev S.A.S.\nTodo funciona en tu PC. La app no envía tus datos a ningún lado.',
+              ),
               style: TextStyle(fontSize: 14, height: 1.5, color: C.texto2),
             ),
             const SizedBox(height: 18),
-            const Text('Usa estos programas libres', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+            Text(tr('Usa estos programas libres'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
             for (final (nombre, quien, ruta, sitio) in creditos)
               Padding(
@@ -59,10 +77,10 @@ Future<void> verAcerca(BuildContext context) => showDialog<void>(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(nombre, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                          Text(tr(nombre), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                           const SizedBox(height: 2),
                           Text(
-                            '$quien\n$sitio',
+                            '${tr(quien)}\n${tr(sitio)}',
                             style: const TextStyle(fontSize: 12, height: 1.4, color: C.texto2),
                           ),
                         ],
@@ -70,7 +88,7 @@ Future<void> verAcerca(BuildContext context) => showDialog<void>(
                     ),
                     TextButton(
                       onPressed: () => _verTexto(ctx, nombre, ruta),
-                      child: const Text('Licencia', style: TextStyle(color: C.menta)),
+                      child: Text(tr('Licencia'), style: TextStyle(color: C.menta)),
                     ),
                   ],
                 ),
@@ -81,10 +99,10 @@ Future<void> verAcerca(BuildContext context) => showDialog<void>(
     ),
     actions: [
       Boton(
-        'Otras licencias',
+        tr('Otras licencias'),
         alPulsar: () => showLicensePage(context: ctx, applicationName: 'HF Mirror', applicationVersion: versionApp),
       ),
-      Boton('Cerrar', principal: true, alPulsar: () => Navigator.pop(ctx)),
+      Boton(tr('Cerrar'), principal: true, alPulsar: () => Navigator.pop(ctx)),
     ],
   ),
 );
@@ -110,7 +128,7 @@ void _verTexto(BuildContext context, String titulo, String ruta) => showDialog<v
         },
       ),
     ),
-    actions: [Boton('Cerrar', principal: true, alPulsar: () => Navigator.pop(ctx))],
+    actions: [Boton(tr('Cerrar'), principal: true, alPulsar: () => Navigator.pop(ctx))],
   ),
 );
 
@@ -140,7 +158,10 @@ class AvisoActualizacion extends StatelessWidget {
         canPop: !bajando && !n.obligatoria,
         child: AlertDialog(
           backgroundColor: C.grafito,
-          title: Text('Hay una versión nueva: ${n.version}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+          title: Text(
+            tr('Hay una versión nueva: {version}', {'version': n.version}),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          ),
           content: SizedBox(
             width: 440,
             child: Column(
@@ -154,15 +175,22 @@ class AvisoActualizacion extends StatelessWidget {
                   ),
                 ),
                 if (n.obligatoria)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 12),
-                    child: Text('Esta actualización es necesaria.', style: TextStyle(fontSize: 13, color: C.aviso)),
+                    child: Text(tr('Esta actualización es necesaria.'), style: TextStyle(fontSize: 13, color: C.aviso)),
                   ),
                 if (bajando) ...[
                   const SizedBox(height: 16),
-                  LinearProgressIndicator(value: a.avance > 0 ? a.avance : null, color: C.menta, backgroundColor: C.borde),
+                  LinearProgressIndicator(
+                    value: a.avance > 0 ? a.avance : null,
+                    color: C.menta,
+                    backgroundColor: C.borde,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Descargando ${(a.avance * 100).round()} %', style: const TextStyle(fontSize: 13, color: C.texto2)),
+                  Text(
+                    tr('Descargando {n} %', {'n': (a.avance * 100).round()}),
+                    style: const TextStyle(fontSize: 13, color: C.texto2),
+                  ),
                 ],
                 if (a.estado == EstadoAct.error)
                   Padding(
@@ -170,10 +198,10 @@ class AvisoActualizacion extends StatelessWidget {
                     child: Text(a.error, style: const TextStyle(fontSize: 13, color: C.aviso)),
                   ),
                 if (_ocupado)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 12),
                     child: Text(
-                      'Espera a que terminen las grabaciones y las copias.',
+                      tr('Espera a que terminen las grabaciones y las copias.'),
                       style: TextStyle(fontSize: 13, color: C.aviso),
                     ),
                   ),
@@ -181,8 +209,8 @@ class AvisoActualizacion extends StatelessWidget {
             ),
           ),
           actions: [
-            if (!n.obligatoria) Boton('Más tarde', alPulsar: bajando ? null : () => Navigator.pop(context)),
-            Boton('Actualizar', principal: true, alPulsar: bajando || _ocupado ? null : _actualizar),
+            if (!n.obligatoria) Boton(tr('Más tarde'), alPulsar: bajando ? null : () => Navigator.pop(context)),
+            Boton(tr('Actualizar'), principal: true, alPulsar: bajando || _ocupado ? null : _actualizar),
           ],
         ),
       );

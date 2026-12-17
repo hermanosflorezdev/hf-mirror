@@ -9,7 +9,7 @@ Programa para **Windows** de Hermanos Florez Dev S.A.S. que muestra, controla y 
 2. **Fluidez primero.** La vista del teléfono debe sentirse como el teléfono real: objetivo **≤ 70 ms** de latencia de punta a punta y **60 fps** estables (120 fps si el teléfono los da).
 3. **Grabar no puede bajar la fluidez.** La grabación **no recodifica**: se copian los mismos paquetes H.264/H.265 que llegan del teléfono a un MP4 (remux).
 4. **Nada que instalar en el teléfono**: solo activar la depuración USB. El servidor se sube por ADB y se borra al desconectar.
-5. Interfaz en **español**.
+5. Interfaz en **español** e **inglés**: sigue el idioma de Windows y se cambia en Ajustes. Cada texto va en español dentro de `tr('…')` con su traducción en `app/lib/l10n/en.dart`.
 
 ## Arquitectura
 

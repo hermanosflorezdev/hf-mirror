@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import '../l10n/idioma.dart';
 import 'adb.dart';
 
 enum PasoQr { esperando, vinculando, conectando, listo, error }
@@ -82,8 +83,8 @@ class Emparejador {
   /// Con los datos que muestra «Vincular con código» en el teléfono.
   Future<void> conCodigo(String destino, String codigo) async {
     final m = RegExp(r'^(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})$').firstMatch(destino.trim());
-    if (m == null) return _poner(PasoQr.error, 'Escribe la dirección completa, por ejemplo 192.168.0.10:37123.');
-    if (!RegExp(r'^\d{6}$').hasMatch(codigo.trim())) return _poner(PasoQr.error, 'El código tiene 6 números.');
+    if (m == null) return _poner(PasoQr.error, tr('Escribe la dirección completa, por ejemplo 192.168.0.10:37123.'));
+    if (!RegExp(r'^\d{6}$').hasMatch(codigo.trim())) return _poner(PasoQr.error, tr('El código tiene 6 números.'));
     _reloj?.cancel();
     await _vincular(destino.trim(), codigo.trim());
   }
@@ -93,7 +94,10 @@ class Emparejador {
     final s = await _adb(['pair', destino, clave], segundos: 25);
     if (_cerrado) return;
     if (!s.contains('Successfully paired')) {
-      return _poner(PasoQr.error, 'No se pudo vincular. Revisa que el PC y el teléfono estén en la misma red Wi-Fi.');
+      return _poner(
+        PasoQr.error,
+        tr('No se pudo vincular. Revisa que el PC y el teléfono estén en la misma red Wi-Fi.'),
+      );
     }
     _poner(PasoQr.conectando);
     final ip = destino.split(':').first;
@@ -105,14 +109,17 @@ class Emparejador {
           .firstOrNull;
       // adb suele conectarse solo después de vincular.
       final d = await _adb(['devices']);
-      if (RegExp('^(${[if (guid != null) RegExp.escape(guid), RegExp.escape(ip)].join('|')})\\S*\\s+device', multiLine: true).hasMatch(d)) {
+      if (RegExp(
+        '^(${[if (guid != null) RegExp.escape(guid), RegExp.escape(ip)].join('|')})\\S*\\s+device',
+        multiLine: true,
+      ).hasMatch(d)) {
         return _poner(PasoQr.listo);
       }
       if (c != null && (await _adb(['connect', c.destino])).contains('connected to')) return _poner(PasoQr.listo);
       await Future<void>.delayed(const Duration(seconds: 1));
     }
     if (!_cerrado) {
-      _poner(PasoQr.error, 'Quedó vinculado, pero no se pudo conectar. Apaga y enciende «Depuración inalámbrica».');
+      _poner(PasoQr.error, tr('Quedó vinculado, pero no se pudo conectar. Apaga y enciende «Depuración inalámbrica».'));
     }
   }
 }

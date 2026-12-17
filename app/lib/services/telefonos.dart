@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:hf_core/hf_core.dart';
 
+import '../l10n/idioma.dart';
 import 'actualizaciones.dart';
 import 'adb.dart';
 import 'ajustes.dart';
@@ -95,7 +96,10 @@ class Telefonos extends ChangeNotifier {
   String _clave(Telefono t) => t.hw.isEmpty ? t.serial : t.hw;
 
   void _anotarAbiertos() {
-    final texto = {for (final t in lista) if (t.abierto) _clave(t)}.join('\n');
+    final texto = {
+      for (final t in lista)
+        if (t.abierto) _clave(t),
+    }.join('\n');
     if (texto == _anotados) return;
     _anotados = texto;
     try {
@@ -235,7 +239,7 @@ class Telefonos extends ChangeNotifier {
         t.grabando = true;
         t.aviso = '';
       case 'grabando_sin_audio':
-        t.aviso = 'Se está grabando sin sonido: el teléfono no entregó el audio.';
+        t.aviso = tr('Se está grabando sin sonido: el teléfono no entregó el audio.');
       case 'error':
         t.aviso = detalle;
       case 'fin':
@@ -278,7 +282,9 @@ class Telefonos extends ChangeNotifier {
     // La ventana aparece sola la primera vez que el teléfono queda listo.
     final abre = t.conectado && _abiertosSolos.add(_clave(t));
     final estaba = _recuperar.remove(_clave(t)) | _recuperar.remove(t.serial);
-    if (t.conectado && (estaba || abre && ajustes.abrirAlConectar) && !_gemelos(t).any((g) => g.abierto)) await abrir(t);
+    if (t.conectado && (estaba || abre && ajustes.abrirAlConectar) && !_gemelos(t).any((g) => g.abierto)) {
+      await abrir(t);
+    }
     await _actualizarIp(t);
   }
 
@@ -299,7 +305,7 @@ class Telefonos extends ChangeNotifier {
     if (!t.abierto) return;
     if (t.grabando) {
       _alTerminarGrabacion.add(t.serial);
-      HfCore.aviso(t.serial, 'El cambio se aplica al terminar la grabación');
+      HfCore.aviso(t.serial, tr('El cambio se aplica al terminar la grabación'));
       return;
     }
     _reabrir.add(t.serial);
@@ -319,11 +325,13 @@ class Telefonos extends ChangeNotifier {
 
   /// Devuelve el motivo si no se pudo.
   Future<String?> activarWifi(Telefono t) async {
-    if (t.hw.isEmpty) return 'Espera un momento a que el teléfono termine de conectarse.';
-    if (t.grabando) return 'Detén la grabación primero.';
-    if (transferencias.lista.any((x) => x.serial == t.serial && x.activa)) return 'Espera a que terminen las copias.';
+    if (t.hw.isEmpty) return tr('Espera un momento a que el teléfono termine de conectarse.');
+    if (t.grabando) return tr('Detén la grabación primero.');
+    if (transferencias.lista.any((x) => x.serial == t.serial && x.activa)) {
+      return tr('Espera a que terminen las copias.');
+    }
     final ip = await _ip(t);
-    if (ip.isEmpty) return 'El teléfono no está en una red Wi-Fi. Conéctalo a la misma red del PC.';
+    if (ip.isEmpty) return tr('El teléfono no está en una red Wi-Fi. Conéctalo a la misma red del PC.');
     await _correr(['-s', t.serial, 'tcpip', '5555']);
     for (var i = 0; i < 6; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 1500));
@@ -334,7 +342,7 @@ class Telefonos extends ChangeNotifier {
       return null;
     }
     await _correr(['-s', t.serial, 'usb']);
-    return 'El PC no pudo llegar al teléfono. Revisa que estén en la misma red y que el router no los aísle.';
+    return tr('El PC no pudo llegar al teléfono. Revisa que estén en la misma red y que el router no los aísle.');
   }
 
   Future<void> desactivarWifi(String hw) async {
@@ -381,7 +389,12 @@ class Telefonos extends ChangeNotifier {
   // ---- Ajustes
 
   Future<void> _aplicarComunes() async {
-    grabaciones.carpeta = await HfCore.ajustes(carpeta: ajustes.carpeta, mkv: ajustes.mkv, atajos: ajustes.atajos);
+    grabaciones.carpeta = await HfCore.ajustes(
+      carpeta: ajustes.carpeta,
+      mkv: ajustes.mkv,
+      atajos: ajustes.atajos,
+      idioma: idiomaActivo,
+    );
     unawaited(grabaciones.cargar());
   }
 
@@ -402,6 +415,15 @@ class Telefonos extends ChangeNotifier {
       _reabrirVentana(t);
     }
     notifyListeners();
+  }
+
+  /// Cambia el idioma de toda la app y de las ventanas de los teléfonos.
+  Future<void> cambiarIdioma(Idioma i) async {
+    ajustes.idioma = i;
+    ajustes.guardar();
+    ponerIdioma(i);
+    notifyListeners();
+    await _aplicarComunes();
   }
 
   void cambiarBuscarVersion(bool v) {
@@ -442,8 +464,8 @@ class Telefonos extends ChangeNotifier {
     String? dato(String k) => RegExp('^\\s*$k: *(-?\\d+)', multiLine: true).firstMatch(p[0])?[1];
     final temp = int.tryParse(dato('temperature') ?? '');
     final carga = switch (dato('status')) {
-      '2' => ' · cargando',
-      '5' => ' · llena',
+      '2' => tr(' · cargando'),
+      '5' => tr(' · llena'),
       _ => '',
     };
     final d = p[1].split(RegExp(r'\s+'));
@@ -451,18 +473,25 @@ class Telefonos extends ChangeNotifier {
     final ram = int.tryParse(RegExp(r'(\d+)').firstMatch(p[4])?[1] ?? '');
     final horas = (double.tryParse(p[7].split(' ').first) ?? -1) / 3600;
     return [
-      ('Modelo', [if (p[6].isNotEmpty) p[6], if (p[5].isNotEmpty) p[5]].join(' · ')),
+      (tr('Modelo'), [if (p[6].isNotEmpty) p[6], if (p[5].isNotEmpty) p[5]].join(' · ')),
       if (t.android != null) ('Android', t.android!),
-      if (p[2].isNotEmpty) ('Parche de seguridad', p[2]),
-      if (dato('level') != null) ('Batería', '${dato('level')} %$carga'),
-      if (temp != null) ('Temperatura', '${(temp / 10).toStringAsFixed(1).replaceAll('.', ',')} °C'),
+      if (p[2].isNotEmpty) (tr('Parche de seguridad'), p[2]),
+      if (dato('level') != null) (tr('Batería'), '${dato('level')} %$carga'),
+      if (temp != null) (tr('Temperatura'), '${decimal(temp / 10, 1)} °C'),
       if (total != null && libre != null)
-        ('Almacenamiento', '${tamano(libre * 1024)} libres de ${tamano(total * 1024)}'),
-      if (ram != null) ('Memoria', tamano(ram * 1024)),
-      if (t.ancho > 0) ('Pantalla', '${t.ancho} × ${t.alto}'),
-      if (int.tryParse(p[3]) != null) ('Apps instaladas', p[3]),
-      if (horas >= 0) ('Encendido hace', horas < 48 ? '${horas.floor()} h' : '${(horas / 24).floor()} días'),
-      ('Conexión', t.wifi ? 'Wi-Fi local${t.serial.contains(':') ? ' (${t.serial.split(':').first})' : ''}' : 'USB'),
+        (
+          tr('Almacenamiento'),
+          tr('{libre} libres de {total}', {'libre': tamano(libre * 1024), 'total': tamano(total * 1024)}),
+        ),
+      if (ram != null) (tr('Memoria'), tamano(ram * 1024)),
+      if (t.ancho > 0) (tr('Pantalla'), '${t.ancho} × ${t.alto}'),
+      if (int.tryParse(p[3]) != null) (tr('Apps instaladas'), p[3]),
+      if (horas >= 0)
+        (tr('Encendido hace'), horas < 48 ? '${horas.floor()} h' : tr('{n} días', {'n': (horas / 24).floor()})),
+      (
+        tr('Conexión'),
+        t.wifi ? tr('Wi-Fi local') + (t.serial.contains(':') ? ' (${t.serial.split(':').first})' : '') : 'USB',
+      ),
     ];
   }
 
@@ -560,16 +589,18 @@ class Telefonos extends ChangeNotifier {
         encima: ajustes.encima,
       );
     } catch (_) {
-      t.detalle = 'El teléfono no está listo';
+      t.detalle = tr('El teléfono no está listo');
       notifyListeners();
     }
   }
 
   void cambiarCalidad(Calidad c) {
     if (c == calidad) return;
-    cambiarVideo((a) => a
-      ..ladoCorto = c.ladoCorto
-      ..fps = c.fps
-      ..bitrate = c.bitrate);
+    cambiarVideo(
+      (a) => a
+        ..ladoCorto = c.ladoCorto
+        ..fps = c.fps
+        ..bitrate = c.bitrate,
+    );
   }
 }

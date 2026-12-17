@@ -4,6 +4,7 @@ import '../services/telefonos.dart';
 import '../theme/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/conectar.dart';
+import '../l10n/idioma.dart';
 
 /// Pantalla 1: sin teléfono.
 class PantallaInicio extends StatelessWidget {
@@ -32,8 +33,8 @@ class PantallaInicio extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        const Text(
-          'Conecta tu teléfono',
+        Text(
+          tr('Conecta tu teléfono'),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Space Grotesk',
@@ -45,21 +46,23 @@ class PantallaInicio extends StatelessWidget {
         const SizedBox(height: 12),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
-          child: const Text(
-            'Verás y controlarás la pantalla del teléfono desde el PC, sin internet. Cuando se detecte, la ventana del teléfono se abre sola.',
+          child: Text(
+            tr(
+              'Verás y controlarás la pantalla del teléfono desde el PC, sin internet. Cuando se detecte, la ventana del teléfono se abre sola.',
+            ),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 15, height: 1.6, color: C.texto2),
           ),
         ),
         const SizedBox(height: 12),
-        const Pastilla('Buscando dispositivos…'),
+        Pastilla(tr('Buscando dispositivos…')),
         const SizedBox(height: 24),
         ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: FormasDeConectar(servicio)),
         const SizedBox(height: 24),
-        Boton('Buscar de nuevo', principal: true, alPulsar: servicio.buscarDeNuevo),
+        Boton(tr('Buscar de nuevo'), principal: true, alPulsar: servicio.buscarDeNuevo),
         const SizedBox(height: 20),
-        const Text(
-          'Sin internet · Android 5 o superior · Audio en Android 11+',
+        Text(
+          tr('Sin internet · Android 5 o superior · Audio en Android 11+'),
           style: TextStyle(fontSize: 12, color: Color(0xFF8A93A3)),
         ),
       ],

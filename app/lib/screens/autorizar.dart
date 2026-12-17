@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/telefonos.dart';
 import '../theme/tema.dart';
 import '../widgets/comunes.dart';
+import '../l10n/idioma.dart';
 
 /// Pantalla 2: teléfono detectado, esperando permiso.
 class PantallaAutorizar extends StatelessWidget {
@@ -10,12 +11,16 @@ class PantallaAutorizar extends StatelessWidget {
   final Telefonos servicio;
   final Telefono t;
 
-  static const _pasos = ['Desbloquea el teléfono.', 'Marca «Permitir siempre desde este equipo».', 'Toca «Permitir».'];
-  static const _ayuda = [
-    'Desbloquea el teléfono y deja la pantalla encendida.',
-    'Desconecta el cable y vuelve a conectarlo.',
-    'En Opciones de desarrollador, toca «Revocar autorizaciones de depuración USB» y conecta otra vez.',
-    'Prueba otro cable u otro puerto USB.',
+  static List<String> get _pasos => [
+    tr('Desbloquea el teléfono.'),
+    tr('Marca «Permitir siempre desde este equipo».'),
+    tr('Toca «Permitir».'),
+  ];
+  static List<String> get _ayuda => [
+    tr('Desbloquea el teléfono y deja la pantalla encendida.'),
+    tr('Desconecta el cable y vuelve a conectarlo.'),
+    tr('En Opciones de desarrollador, toca «Revocar autorizaciones de depuración USB» y conecta otra vez.'),
+    tr('Prueba otro cable u otro puerto USB.'),
   ];
 
   Widget _dibujo() => Container(
@@ -35,10 +40,10 @@ class PantallaAutorizar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('¿Permitir depuración USB?', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          Text(tr('¿Permitir depuración USB?'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           const SizedBox(height: 12),
-          const Text(
-            'Huella digital de la clave RSA del equipo',
+          Text(
+            tr('Huella digital de la clave RSA del equipo'),
             style: TextStyle(fontSize: 12, height: 1.5, color: C.texto2),
           ),
           const SizedBox(height: 12),
@@ -52,16 +57,16 @@ class PantallaAutorizar extends StatelessWidget {
                 child: const Trazo('<path d="M2 6l3 3 5-6"/>', caja: 12, tam: 10, grosor: 2.4, color: C.noche),
               ),
               const SizedBox(width: 8),
-              const Expanded(child: Text('Permitir siempre desde este equipo', style: TextStyle(fontSize: 12))),
+              Expanded(child: Text(tr('Permitir siempre desde este equipo'), style: TextStyle(fontSize: 12))),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              const Flexible(
+              Flexible(
                 child: Text(
-                  'Cancelar',
+                  tr('Cancelar'),
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: C.texto2),
                 ),
               ),
@@ -72,8 +77,8 @@ class PantallaAutorizar extends StatelessWidget {
                   border: Border.all(color: C.menta, width: 2),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
-                  'Permitir',
+                child: Text(
+                  tr('Permitir'),
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: C.menta),
                 ),
               ),
@@ -100,10 +105,10 @@ class PantallaAutorizar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Pastilla('Teléfono detectado: ${t.titulo}', color: C.aviso, fondo: C.avisoFondo),
+              Pastilla(tr('Teléfono detectado: {nombre}', {'nombre': t.titulo}), color: C.aviso, fondo: C.avisoFondo),
               const SizedBox(height: 20),
-              const Text(
-                'Acepta el permiso en tu teléfono',
+              Text(
+                tr('Acepta el permiso en tu teléfono'),
                 style: TextStyle(
                   fontFamily: 'Space Grotesk',
                   fontSize: 30,
@@ -113,8 +118,8 @@ class PantallaAutorizar extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
-                'Por seguridad, Android pide confirmar la conexión la primera vez. Solo se hace una vez por PC.',
+              Text(
+                tr('Por seguridad, Android pide confirmar la conexión la primera vez. Solo se hace una vez por PC.'),
                 style: TextStyle(fontSize: 15, height: 1.6, color: C.texto2),
               ),
               const SizedBox(height: 20),
@@ -131,8 +136,11 @@ class PantallaAutorizar extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  Boton('Ya lo acepté', principal: true, alPulsar: servicio.buscarDeNuevo),
-                  Boton('No me aparece el aviso', alPulsar: () => avisar(context, 'Si no aparece el aviso', _ayuda)),
+                  Boton(tr('Ya lo acepté'), principal: true, alPulsar: servicio.buscarDeNuevo),
+                  Boton(
+                    tr('No me aparece el aviso'),
+                    alPulsar: () => avisar(context, tr('Si no aparece el aviso'), _ayuda),
+                  ),
                 ],
               ),
             ],

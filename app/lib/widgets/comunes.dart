@@ -2,6 +2,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tema.dart';
+import '../l10n/idioma.dart';
 
 /// Ícono de trazo del diseño.
 class Trazo extends StatelessWidget {
@@ -184,7 +185,7 @@ void avisar(BuildContext context, String titulo, List<String> lineas) => showDia
         ],
       ),
     ),
-    actions: [Boton('Entendido', principal: true, alPulsar: () => Navigator.pop(ctx))],
+    actions: [Boton(tr('Entendido'), principal: true, alPulsar: () => Navigator.pop(ctx))],
   ),
 );
 

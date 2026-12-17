@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/telefonos.dart';
 import '../theme/tema.dart';
 import '../widgets/comunes.dart';
+import '../l10n/idioma.dart';
 
 /// Pantalla 11: portapapeles (en v1, solo texto y enlaces).
 class PantallaPortapapeles extends StatelessWidget {
@@ -12,9 +13,9 @@ class PantallaPortapapeles extends StatelessWidget {
 
   static String _hace(DateTime h) {
     final d = DateTime.now().difference(h);
-    if (d.inMinutes < 1) return 'Hace un momento';
-    if (d.inHours < 1) return 'Hace ${d.inMinutes} min';
-    return 'Hace ${d.inHours} h';
+    if (d.inMinutes < 1) return tr('Hace un momento');
+    if (d.inHours < 1) return tr('Hace {n} min', {'n': d.inMinutes});
+    return tr('Hace {n} h', {'n': d.inHours});
   }
 
   Widget _opciones() => Tarjeta(
@@ -23,16 +24,16 @@ class PantallaPortapapeles extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Interruptor(
-          'Sincronización automática',
+          tr('Sincronización automática'),
           servicio.portapapeles,
           (v) => servicio.opciones(copiar: v),
-          detalle: servicio.portapapeles ? 'Activa · PC y todos los teléfonos' : 'Apagada',
+          detalle: servicio.portapapeles ? tr('Activa · PC y todos los teléfonos') : tr('Apagada'),
         ),
         Interruptor(
-          'Guardar historial',
+          tr('Guardar historial'),
           servicio.guardarHistorial,
           servicio.cambiarHistorial,
-          detalle: 'Últimos 50 elementos, hasta cerrar la app',
+          detalle: tr('Últimos 50 elementos, hasta cerrar la app'),
           linea: false,
         ),
         const SizedBox(height: 12),
@@ -43,25 +44,29 @@ class PantallaPortapapeles extends StatelessWidget {
               children: [
                 Punto(t.sesion == 'conectado' && servicio.portapapeles ? C.menta : C.texto2),
                 const SizedBox(width: 10),
-                Expanded(child: Text(t.titulo, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13))),
+                Expanded(
+                  child: Text(t.titulo, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13)),
+                ),
                 if (t.sesion == 'conectado')
                   Text(
-                    servicio.portapapeles ? 'Compartiendo' : 'Apagado',
+                    servicio.portapapeles ? tr('Compartiendo') : tr('Apagado'),
                     style: const TextStyle(fontSize: 12, color: C.texto2),
                   )
                 else
                   TextButton(
                     onPressed: t.conectado ? () => servicio.abrir(t) : null,
-                    child: const Text('Abrir ventana', style: TextStyle(fontSize: 12, color: C.menta)),
+                    child: Text(tr('Abrir ventana'), style: TextStyle(fontSize: 12, color: C.menta)),
                   ),
               ],
             ),
           ),
         const SizedBox(height: 4),
-        const Text(
-          'Se copian textos y enlaces. Cada teléfono participa mientras su ventana está abierta. '
-          'Las contraseñas copiadas desde un gestor no se envían solas.',
-          style: TextStyle(fontSize: 12, height: 1.5, color: C.texto2),
+        Text(
+          tr(
+            'Se copian textos y enlaces. Cada teléfono participa mientras su ventana está abierta. '
+            'Las contraseñas copiadas desde un gestor no se envían solas.',
+          ),
+          style: const TextStyle(fontSize: 12, height: 1.5, color: C.texto2),
         ),
       ],
     ),
@@ -96,7 +101,7 @@ class PantallaPortapapeles extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '${_hace(c.hora)} · ${c.enlace ? 'enlace' : 'texto'}',
+                '${_hace(c.hora)} · ${c.enlace ? tr('enlace') : tr('texto')}',
                 style: const TextStyle(fontSize: 12, color: C.texto2),
               ),
             ],
@@ -110,7 +115,9 @@ class PantallaPortapapeles extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
           ),
           child: Text(
-            c.delPc ? 'PC → todos' : '${c.origen.isEmpty ? 'Teléfono' : c.origen} → todos',
+            c.delPc
+                ? tr('PC → todos')
+                : tr('{origen} → todos', {'origen': c.origen.isEmpty ? tr('Teléfono') : c.origen}),
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
@@ -119,7 +126,7 @@ class PantallaPortapapeles extends StatelessWidget {
           ),
         ),
         IconButton(
-          tooltip: 'Copiar de nuevo',
+          tooltip: tr('Copiar de nuevo'),
           constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           onPressed: () => Clipboard.setData(ClipboardData(text: c.texto)),
           icon: const Trazo(
@@ -138,20 +145,20 @@ class PantallaPortapapeles extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(
-              child: Text('Historial', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+            Expanded(
+              child: Text(tr('Historial'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
             ),
             TextButton(
               onPressed: servicio.historial.isEmpty ? null : servicio.borrarHistorial,
-              child: const Text('Borrar historial', style: TextStyle(fontSize: 13, color: C.texto2)),
+              child: Text(tr('Borrar historial'), style: TextStyle(fontSize: 13, color: C.texto2)),
             ),
           ],
         ),
         if (servicio.historial.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(32),
             child: Text(
-              'Aún no hay nada copiado',
+              tr('Aún no hay nada copiado'),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: C.texto2),
             ),
@@ -167,10 +174,10 @@ class PantallaPortapapeles extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Portapapeles', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+        Text(tr('Portapapeles'), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        const Text(
-          'Lo que copias en el PC o en un teléfono se puede pegar en todos los demás.',
+        Text(
+          tr('Lo que copias en el PC o en un teléfono se puede pegar en todos los demás.'),
           style: TextStyle(fontSize: 13, color: C.texto2),
         ),
         const SizedBox(height: 18),

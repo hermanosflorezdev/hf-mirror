@@ -1,4 +1,5 @@
 #include "phone_ui.h"
+#include "prefs.h"
 #include <objidl.h>
 #include <algorithm>
 #include <cmath>
@@ -60,34 +61,34 @@ void PhoneUi::Layout(int w, int h, UINT dpi) {
   title_ = P(40); top_ = title_ + (rec ? P(40) : 0); items_.clear(); seps_.clear();
   auto add = [&](UiId id, const wchar_t* l, const char* p, RECT r, bool en) { items_.push_back({id, l, p, r, en}); };
   int b = P(40);
-  add(UI_PIN, L"Siempre encima", "M9 4h6l-1 6 4 4H6l4-4zM12 14v7", {w - 3 * b, 0, w - 2 * b, title_}, true);
-  add(UI_MIN, L"Minimizar", "M2 12h20", {w - 2 * b, 0, w - b, title_}, true);
-  add(UI_CLOSE, L"Cerrar ventana del teléfono", "M4 4l16 16M20 4l-16 16", {w - b, 0, w, title_}, true);
+  add(UI_PIN, T(L"Siempre encima", L"Always on top"), "M9 4h6l-1 6 4 4H6l4-4zM12 14v7", {w - 3 * b, 0, w - 2 * b, title_}, true);
+  add(UI_MIN, T(L"Minimizar", L"Minimize"), "M2 12h20", {w - 2 * b, 0, w - b, title_}, true);
+  add(UI_CLOSE, T(L"Cerrar ventana del teléfono", L"Close phone window"), "M4 4l16 16M20 4l-16 16", {w - b, 0, w, title_}, true);
   bar_ = {w - P(12 + 52), top_ + P(12), w - P(12), h - P(12)};
   video_ = {P(12), top_ + P(12), bar_.left - P(12), h - P(12)};
-  struct D { UiId id; const wchar_t* l; const char* p; bool en; };
+  struct D { UiId id; const wchar_t* l; const wchar_t* le; const char* p; bool en; };
   static const D side[] = {
-    {UI_BACK, L"Atrás", "M15 5l-7 7 7 7", true},
-    {UI_HOME, L"Inicio", "M5 12a7 7 0 0 1 14 0a7 7 0 0 1 -14 0z", true},
-    {UI_RECENTS, L"Apps recientes", "M8 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z", true},
-    {UI_NONE, nullptr, nullptr, false},
-    {UI_VOLUP, L"Subir volumen", "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12", true},
-    {UI_VOLDOWN, L"Bajar volumen", "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6", true},
-    {UI_ROTATE, L"Girar teléfono", "M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4", true},
-    {UI_SHOT, L"Captura de pantalla", "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 12a3 3 0 0 1 6 0a3 3 0 0 1 -6 0z", true},
-    {UI_SEND, L"Enviar archivo al teléfono", "M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4", true},
-    {UI_FULL, L"Pantalla completa", "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", true},
-    {UI_NONE, nullptr, nullptr, false},
-    {UI_REC, L"Grabar pantalla", nullptr, true}};
+    {UI_BACK, L"Atrás", L"Back", "M15 5l-7 7 7 7", true},
+    {UI_HOME, L"Inicio", L"Home", "M5 12a7 7 0 0 1 14 0a7 7 0 0 1 -14 0z", true},
+    {UI_RECENTS, L"Apps recientes", L"Recent apps", "M8 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z", true},
+    {UI_NONE, nullptr, nullptr, nullptr, false},
+    {UI_VOLUP, L"Subir volumen", L"Volume up", "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12", true},
+    {UI_VOLDOWN, L"Bajar volumen", L"Volume down", "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6", true},
+    {UI_ROTATE, L"Girar teléfono", L"Rotate phone", "M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4", true},
+    {UI_SHOT, L"Captura de pantalla", L"Screenshot", "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 12a3 3 0 0 1 6 0a3 3 0 0 1 -6 0z", true},
+    {UI_SEND, L"Enviar archivo al teléfono", L"Send file to phone", "M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4", true},
+    {UI_FULL, L"Pantalla completa", L"Full screen", "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", true},
+    {UI_NONE, nullptr, nullptr, nullptr, false},
+    {UI_REC, L"Grabar pantalla", L"Record screen", nullptr, true}};
   static const D side_rec[] = {
     side[0], side[1], side[2], side[3],
-    {UI_TOUCH, L"Mostrar toques", "M9 10a3 3 0 0 1 6 0a3 3 0 0 1 -6 0zM5 10a7 7 0 0 1 14 0a7 7 0 0 1 -14 0zM12 17v4", true},
-    {UI_PAUSE, L"Pausar o seguir grabando", "M9 5v14M15 5v14", true},
+    {UI_TOUCH, L"Mostrar toques", L"Show taps", "M9 10a3 3 0 0 1 6 0a3 3 0 0 1 -6 0zM5 10a7 7 0 0 1 14 0a7 7 0 0 1 -14 0zM12 17v4", true},
+    {UI_PAUSE, L"Pausar o seguir grabando", L"Pause or resume recording", "M9 5v14M15 5v14", true},
     side[7], side[3],
-    {UI_STOP, L"Detener grabación", nullptr, true}};
+    {UI_STOP, L"Detener grabación", L"Stop recording", nullptr, true}};
   if (rec) {
     strip_stop_ = {w - P(8 + 92), title_ + P(6), w - P(8), title_ + P(34)};
-    add(UI_STOP, L"Detener grabación", nullptr, strip_stop_, rec != REC_SAVING);
+    add(UI_STOP, T(L"Detener grabación", L"Stop recording"), nullptr, strip_stop_, rec != REC_SAVING);
   }
   // 11 botones de 44 + separadores; en pantallas bajas todo se encoge por igual.
   double need = 11 * 44 + 12 * 6 + 2 * 13 + 16 + 16 + 44 + 6, avail = (bar_.bottom - bar_.top) / s, k = std::min(1.0, avail / need);
@@ -98,10 +99,10 @@ void PhoneUi::Layout(int w, int h, UINT dpi) {
   for (size_t n = 0; n < count; n++) {
     const D& d = list[n];
     if (d.id == UI_NONE) { seps_.push_back(y + K(6)); y += K(13 + 6); continue; }
-    add(d.id, d.l, d.p, {cx - sz / 2, y, cx - sz / 2 + sz, y + sz}, d.en); y += sz + K(6);
+    add(d.id, T(d.l, d.le), d.p, {cx - sz / 2, y, cx - sz / 2 + sz, y + sz}, d.en); y += sz + K(6);
   }
   int by = bar_.bottom - K(8) - sz;
-  add(UI_SETTINGS, L"Ajustes", "M9 12a3 3 0 0 1 6 0a3 3 0 0 1 -6 0zM10.2 5.0L10.2 1.7L13.8 1.7L13.8 5.0L15.7 5.8L18.0 3.5L20.5 6.0L18.2 8.3L19.0 10.2L22.3 10.2L22.3 13.8L19.0 13.8L18.2 15.7L20.5 18.0L18.0 20.5L15.7 18.2L13.8 19.0L13.8 22.3L10.2 22.3L10.2 19.0L8.3 18.2L6.0 20.5L3.5 18.0L5.8 15.7L5.0 13.8L1.7 13.8L1.7 10.2L5.0 10.2L5.8 8.3L3.5 6.0L6.0 3.5L8.3 5.8Z", {cx - sz / 2, by, cx - sz / 2 + sz, by + sz}, true);
+  add(UI_SETTINGS, T(L"Ajustes", L"Settings"), "M9 12a3 3 0 0 1 6 0a3 3 0 0 1 -6 0zM10.2 5.0L10.2 1.7L13.8 1.7L13.8 5.0L15.7 5.8L18.0 3.5L20.5 6.0L18.2 8.3L19.0 10.2L22.3 10.2L22.3 13.8L19.0 13.8L18.2 15.7L20.5 18.0L18.0 20.5L15.7 18.2L13.8 19.0L13.8 22.3L10.2 22.3L10.2 19.0L8.3 18.2L6.0 20.5L3.5 18.0L5.8 15.7L5.0 13.8L1.7 13.8L1.7 10.2L5.0 10.2L5.8 8.3L3.5 6.0L6.0 3.5L8.3 5.8Z", {cx - sz / 2, by, cx - sz / 2 + sz, by + sz}, true);
 }
 SIZE PhoneUi::ToastSize(const std::wstring& t, int max_w) {
   Start();
@@ -140,13 +141,13 @@ void PhoneUi::PaintDrop(void* bits, int w, int h, const std::wstring& info) {
     Font f(L"Segoe UI", P(px), st, UnitPixel); SolidBrush br(C(col));
     g.DrawString(t, -1, &f, RectF(P(24), cy + P(y), w - P(48), P(alto)), &c, &br);
   };
-  text(L"Suelta para enviar al teléfono", -68, 56, 19, FontStyleBold, 0xF2F6FA);
+  text(T(L"Suelta para enviar al teléfono", L"Drop to send to the phone"), -68, 56, 19, FontStyleBold, 0xF2F6FA);
   Font f(L"Segoe UI", P(13), FontStyleRegular, UnitPixel); RectF mb, big(0, 0, 1000, 100); g.MeasureString(info.c_str(), -1, &f, big, &mb);
   GraphicsPath pill; REAL pw = mb.Width + P(28); Round(pill, cx - pw / 2, cy, pw, P(34), P(17)); SolidBrush pb(C(0x1A1E26)); g.FillPath(&pb, &pill);
   text(info.c_str(), 0, 34, 13, FontStyleRegular, 0xE8EAED);
-  text(L"Fotos y videos → Galería", 50, 22, 13, FontStyleRegular, 0xB9C7D6);
-  text(L".apk → se instala", 74, 22, 13, FontStyleRegular, 0xB9C7D6);
-  text(L"Otros archivos → Descargas", 98, 22, 13, FontStyleRegular, 0xB9C7D6);
+  text(T(L"Fotos y videos → Galería", L"Photos and videos → Gallery"), 50, 22, 13, FontStyleRegular, 0xB9C7D6);
+  text(T(L".apk → se instala", L".apk → installed"), 74, 22, 13, FontStyleRegular, 0xB9C7D6);
+  text(T(L"Otros archivos → Descargas", L"Other files → Downloads"), 98, 22, 13, FontStyleRegular, 0xB9C7D6);
 }
 std::wstring PhoneUi::Clock() const {
   wchar_t b[32];
@@ -186,7 +187,7 @@ void PhoneUi::Paint(HDC dc, int w, int h, UiId hover) {
     Pen rl(C(0x3A2023)); g.DrawLine(&rl, 0, top_ - 1, w, top_ - 1);
     SolidBrush red(C(rec == REC_PAUSED ? 0x7A3538 : 0xFF5A5F)), rt(C(0xFF8A8E)), rd(C(0xC9A7A9));
     g.FillEllipse(&red, P(14), (REAL)(title_ + top_) / 2 - P(5), P(10), P(10));
-    std::wstring t = rec == REC_PREPARING ? L"Preparando…" : rec == REC_SAVING ? L"Guardando…" : (rec == REC_PAUSED ? L"PAUSA " : L"REC ") + Clock();
+    std::wstring t = rec == REC_PREPARING ? std::wstring(T(L"Preparando…", L"Preparing…")) : rec == REC_SAVING ? std::wstring(T(L"Guardando…", L"Saving…")) : (rec == REC_PAUSED ? T(L"PAUSA ", L"PAUSED ") : L"REC ") + Clock();
     Font f4(L"Segoe UI", P(13), FontStyleBold, UnitPixel); RectF tb2; g.MeasureString(t.c_str(), -1, &f4, big, &sf, &tb2);
     g.DrawString(t.c_str(), -1, &f4, RectF(P(32), (REAL)title_, tb2.Width + 2, P(40)), &sf, &rt);
     REAL dx = P(32) + tb2.Width + P(8);
@@ -202,7 +203,7 @@ void PhoneUi::Paint(HDC dc, int w, int h, UiId hover) {
       g.FillRectangle(&ink, qx, qy, q, q);
       if (strip) {
         Font fs(L"Segoe UI", P(12), FontStyleBold, UnitPixel);
-        g.DrawString(L"Detener", -1, &fs, RectF(qx + q + P(5), (REAL)i.rc.top, i.rc.right - qx - q, (REAL)(i.rc.bottom - i.rc.top)), &sf, &ink);
+        g.DrawString(T(L"Detener", L"Stop"), -1, &fs, RectF(qx + q + P(5), (REAL)i.rc.top, i.rc.right - qx - q, (REAL)(i.rc.bottom - i.rc.top)), &sf, &ink);
       } else {
         StringFormat c; c.SetAlignment(StringAlignmentCenter);
         Font fs(L"Segoe UI", (REAL)(sz * 10 / 44), FontStyleRegular, UnitPixel); SolidBrush rt(C(0xFF8A8E));
@@ -216,7 +217,7 @@ void PhoneUi::Paint(HDC dc, int w, int h, UiId hover) {
       Fill(g, C(0x24171A), i.rc, 12 * s_); SolidBrush r(i.enabled ? C(0xFF5A5F) : C(0x7A3538)); REAL d = (REAL)(sz * 16 / 44);
       g.FillEllipse(&r, (i.rc.left + i.rc.right) / 2 - d / 2, (i.rc.top + i.rc.bottom) / 2 - d / 2, d, d);
       StringFormat c; c.SetAlignment(StringAlignmentCenter); Font f3(L"Segoe UI", (REAL)(sz * 10 / 44), FontStyleRegular, UnitPixel);
-      g.DrawString(L"Grabar", -1, &f3, RectF((REAL)bar_.left, (REAL)i.rc.bottom + 2, (REAL)(bar_.right - bar_.left), P(16)), &c, &sec);
+      g.DrawString(T(L"Grabar", L"Record"), -1, &f3, RectF((REAL)bar_.left, (REAL)i.rc.bottom + 2, (REAL)(bar_.right - bar_.left), P(16)), &c, &sec);
       continue;
     }
     if (hot) Fill(g, i.id == UI_CLOSE ? C(0xC42B1C) : C(0x1F2530), i.rc, side ? 10 * s_ : 0.5);

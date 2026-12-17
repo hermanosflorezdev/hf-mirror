@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:window_manager/legacy.dart';
 
+import 'l10n/idioma.dart';
 import 'screens/archivos.dart';
 import 'screens/ajustes.dart';
 import 'screens/autorizar.dart';
@@ -32,6 +33,7 @@ void main(List<String> args) async {
     backgroundColor: C.noche,
   );
   final ajustes = Ajustes()..cargar(Ajustes.porDefecto());
+  ponerIdioma(ajustes.idioma);
   // --recuperar: la app se cerró por un fallo y se abrió sola de nuevo.
   final recuperada = args.contains('--recuperar');
   final oculta = !recuperada && args.contains('--bandeja') && ajustes.conWindows;
@@ -91,9 +93,9 @@ class _HfMirrorAppState extends State<HfMirrorApp> {
         borderRadius: BorderRadius.circular(12),
         side: const BorderSide(color: C.borde),
       ),
-      content: const Text(
-        'HF Mirror se cerró por un error y se abrió de nuevo solo. Tus teléfonos se vuelven a conectar.',
-        style: TextStyle(color: C.nube, fontSize: 13),
+      content: Text(
+        tr('HF Mirror se cerró por un error y se abrió de nuevo solo. Tus teléfonos se vuelven a conectar.'),
+        style: const TextStyle(color: C.nube, fontSize: 13),
       ),
     ),
   );
@@ -133,14 +135,21 @@ class _HfMirrorAppState extends State<HfMirrorApp> {
     home: Scaffold(
       body: ListenableBuilder(
         listenable: servicio,
+        // La clave con el idioma rehace toda la pantalla al cambiarlo.
         builder: (_, _) => Column(
+          key: ValueKey(idiomaActivo),
           children: [
             const BarraTitulo(),
             Expanded(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Menu(elegida: seccion, telefono: servicio.actual, cuantos: servicio.conectados.length, alElegir: (i) => setState(() => seccion = i)),
+                  Menu(
+                    elegida: seccion,
+                    telefono: servicio.actual,
+                    cuantos: servicio.conectados.length,
+                    alElegir: (i) => setState(() => seccion = i),
+                  ),
                   Expanded(child: _contenido()),
                 ],
               ),

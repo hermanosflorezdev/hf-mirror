@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import '../l10n/idioma.dart';
+
 /// Acceso a adb, siempre local.
 abstract final class Adb {
   static String? otro; // solo para pruebas
@@ -57,16 +59,18 @@ abstract final class Adb {
     if (await p.exitCode == 0 && salidas[0].contains('Success')) return null;
     final s = salidas.join(' ');
     return switch (s) {
-      _ when s.contains('USER_RESTRICTED') =>
+      _ when s.contains('USER_RESTRICTED') => tr(
         'El teléfono no lo permitió. Acepta el aviso que sale en su pantalla o activa «Instalar vía USB» en Opciones de desarrollador.',
-      _ when s.contains('UPDATE_INCOMPATIBLE') => 'Ya hay una versión con otra firma. Desinstálala primero.',
-      _ when s.contains('VERSION_DOWNGRADE') => 'El teléfono tiene una versión más nueva.',
-      _ when s.contains('INSUFFICIENT_STORAGE') => 'No hay espacio en el teléfono.',
-      _ when s.contains('OLDER_SDK') => 'La app necesita un Android más nuevo.',
-      _ when s.contains('NO_MATCHING_ABIS') => 'La app no es compatible con este teléfono.',
-      _ when s.contains('INVALID_APK') || s.contains('PARSE_FAILED') || s.contains('Failed to parse') =>
+      ),
+      _ when s.contains('UPDATE_INCOMPATIBLE') => tr('Ya hay una versión con otra firma. Desinstálala primero.'),
+      _ when s.contains('VERSION_DOWNGRADE') => tr('El teléfono tiene una versión más nueva.'),
+      _ when s.contains('INSUFFICIENT_STORAGE') => tr('No hay espacio en el teléfono.'),
+      _ when s.contains('OLDER_SDK') => tr('La app necesita un Android más nuevo.'),
+      _ when s.contains('NO_MATCHING_ABIS') => tr('La app no es compatible con este teléfono.'),
+      _ when s.contains('INVALID_APK') || s.contains('PARSE_FAILED') || s.contains('Failed to parse') => tr(
         'El archivo APK está dañado o no es válido.',
-      _ => 'No se pudo instalar.',
+      ),
+      _ => tr('No se pudo instalar.'),
     };
   }
 }
@@ -112,7 +116,7 @@ class Sync {
     final b = BytesBuilder(copy: false);
     while (b.length < n) {
       if (_resto.isEmpty) {
-        if (!await _it.moveNext()) throw ErrorSync('Se perdió la conexión con el teléfono');
+        if (!await _it.moveNext()) throw ErrorSync(tr('Se perdió la conexión con el teléfono'));
         _resto = _it.current;
       }
       final falta = n - b.length;
@@ -131,7 +135,7 @@ class Sync {
     final d = utf8.encode(n);
     _s.add(ascii.encode(d.length.toRadixString(16).padLeft(4, '0')));
     _s.add(d);
-    if (ascii.decode(await _leer(4)) != 'OKAY') throw ErrorSync('El teléfono no está conectado');
+    if (ascii.decode(await _leer(4)) != 'OKAY') throw ErrorSync(tr('El teléfono no está conectado'));
   }
 
   void _pedir(String id, int n, [List<int>? datos]) {
@@ -153,18 +157,18 @@ class Sync {
     final m = utf8.decode(await _leer(n.clamp(0, 4096)), allowMalformed: true);
     throw ErrorSync(
       m.contains('No space')
-          ? 'No hay espacio en el teléfono'
+          ? tr('No hay espacio en el teléfono')
           : m.contains('ermission') || m.contains('Read-only')
-          ? 'El teléfono no permite usar esa carpeta'
+          ? tr('El teléfono no permite usar esa carpeta')
           : m.contains('No such file')
-          ? 'El archivo ya no está en el teléfono'
-          : 'El teléfono rechazó la copia',
+          ? tr('El archivo ya no está en el teléfono')
+          : tr('El teléfono rechazó la copia'),
     );
   }
 
   Future<void> enviar(File origen, String destino, void Function(int) avance) async {
     final ruta = utf8.encode('$destino,33188');
-    if (ruta.length > 1024) throw ErrorSync('El nombre del archivo es demasiado largo');
+    if (ruta.length > 1024) throw ErrorSync(tr('El nombre del archivo es demasiado largo'));
     // Fecha de hoy: con la original, el archivo queda perdido entre los viejos del teléfono.
     final fecha = DateTime.now().millisecondsSinceEpoch ~/ 1000;
     final f = await origen.open();
@@ -174,7 +178,7 @@ class Sync {
       while (true) {
         final b = await f.read(65536);
         if (b.isEmpty) break;
-        if (_cerrado) throw ErrorSync('Cancelado');
+        if (_cerrado) throw ErrorSync(tr('Cancelado'));
         _pedir('DATA', b.length, b);
         hecho += b.length;
         if (hecho % (4 * 65536) == 0) await _s.flush();
@@ -183,7 +187,7 @@ class Sync {
       _pedir('DONE', fecha);
       await _s.flush();
     } on SocketException {
-      throw ErrorSync('Se perdió la conexión con el teléfono');
+      throw ErrorSync(tr('Se perdió la conexión con el teléfono'));
     } finally {
       await f.close();
     }
@@ -201,7 +205,7 @@ class Sync {
         final (id, n) = await _respuesta();
         if (id == 'DONE') break;
         if (id != 'DATA') await _fallo(n);
-        if (n > 1 << 20) throw ErrorSync('Respuesta inesperada del teléfono');
+        if (n > 1 << 20) throw ErrorSync(tr('Respuesta inesperada del teléfono'));
         await f.writeFrom(await _leer(n));
         avance(hecho += n);
       }

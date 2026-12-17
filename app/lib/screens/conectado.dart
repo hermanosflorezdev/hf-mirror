@@ -5,6 +5,7 @@ import '../theme/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/conectar.dart';
 import 'grabaciones.dart';
+import '../l10n/idioma.dart';
 
 /// Pantalla 3: teléfono conectado.
 class PantallaConectado extends StatelessWidget {
@@ -15,11 +16,11 @@ class PantallaConectado extends StatelessWidget {
   Widget _cabecera(BuildContext context, Telefono t) {
     final datos = [
       if (t.android != null) 'Android ${t.android}',
-      if (t.bateria != null) 'Batería ${t.bateria}%',
+      if (t.bateria != null) tr('Batería {n}%', {'n': t.bateria}),
       if (t.ancho > 0) '${t.ancho} × ${t.alto}',
       t.latencia == null
           ? (t.wifi ? 'Wi-Fi' : 'USB')
-          : '${t.wifi ? 'Wi-Fi' : 'USB'} · latencia ~${t.latencia!.round()} ms',
+          : '${t.wifi ? 'Wi-Fi' : 'USB'} · ${tr('latencia ~{n} ms', {'n': t.latencia!.round()})}',
       if (t.fps != null) '${t.fps!.round()} fps',
     ];
     final botones = Wrap(
@@ -27,14 +28,14 @@ class PantallaConectado extends StatelessWidget {
       runSpacing: 12,
       children: [
         Boton(
-          'Abrir pantalla',
+          tr('Abrir pantalla'),
           principal: true,
           grande: true,
           icono: const Trazo(Iconos.pantalla, color: C.noche, grosor: 2.2),
           alPulsar: t.conectado || t.abierto ? () => servicio.abrir(t) : null,
         ),
         Boton(
-          t.grabando ? 'Detener grabación' : 'Grabar pantalla',
+          t.grabando ? tr('Detener grabación') : tr('Grabar pantalla'),
           grabar: true,
           grande: true,
           icono: t.grabando ? Container(width: 12, height: 12, color: C.grabar) : const Punto(C.grabar, tam: 12),
@@ -64,15 +65,17 @@ class PantallaConectado extends StatelessWidget {
                 children: [for (final d in datos) Text(d, style: const TextStyle(fontSize: 13, color: C.texto2))],
               ),
               if (t.estado == 'unauthorized')
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 6),
-                  child: Text('Acepta el permiso en su pantalla.', style: TextStyle(fontSize: 13, color: C.aviso)),
+                  child: Text(tr('Acepta el permiso en su pantalla.'), style: TextStyle(fontSize: 13, color: C.aviso)),
                 ),
               if (!t.permiteControl)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
                   child: Text(
-                    'Para controlar este teléfono activa también «Depuración USB (ajustes de seguridad)» en Opciones de desarrollador.',
+                    tr(
+                      'Para controlar este teléfono activa también «Depuración USB (ajustes de seguridad)» en Opciones de desarrollador.',
+                    ),
                     style: TextStyle(fontSize: 12, height: 1.5, color: C.aviso),
                   ),
                 ),
@@ -85,7 +88,7 @@ class PantallaConectado extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    t.detalle.isEmpty ? 'Reconectando…' : t.detalle,
+                    t.detalle.isEmpty ? tr('Reconectando…') : t.detalle,
                     style: const TextStyle(fontSize: 13, color: C.aviso),
                   ),
                 ),
@@ -147,7 +150,7 @@ class PantallaConectado extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Calidad de la imagen', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        Text(tr('Calidad de la imagen'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(4),
@@ -155,10 +158,10 @@ class PantallaConectado extends StatelessWidget {
           child: Row(children: [for (final c in Calidad.values) _opcionCalidad(c)]),
         ),
         const SizedBox(height: 14),
-        Interruptor('Controlar con mouse y teclado', servicio.controlar, (v) => servicio.opciones(control: v)),
-        Interruptor('Mostrar toques al grabar', servicio.mostrarToques, (v) => servicio.opciones(toques: v)),
+        Interruptor(tr('Controlar con mouse y teclado'), servicio.controlar, (v) => servicio.opciones(control: v)),
+        Interruptor(tr('Mostrar toques al grabar'), servicio.mostrarToques, (v) => servicio.opciones(toques: v)),
         Interruptor(
-          'Apagar la pantalla del teléfono mientras se ve en el PC',
+          tr('Apagar la pantalla del teléfono mientras se ve en el PC'),
           servicio.apagarPantalla,
           (v) => servicio.opciones(apagar: v),
           linea: false,
@@ -173,21 +176,21 @@ class PantallaConectado extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(
-              child: Text('Grabaciones recientes', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+            Expanded(
+              child: Text(tr('Grabaciones recientes'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             ),
             TextButton(
               onPressed: alVerGrabaciones,
-              child: const Text('Ver todas', style: TextStyle(fontSize: 13, color: C.menta)),
+              child: Text(tr('Ver todas'), style: TextStyle(fontSize: 13, color: C.menta)),
             ),
           ],
         ),
         if (servicio.grabaciones.lista.isEmpty)
-          const Expanded(
+          Expanded(
             child: Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
-                child: Text('Aún no hay grabaciones', style: TextStyle(fontSize: 13, color: C.texto2)),
+                child: Text(tr('Aún no hay grabaciones'), style: TextStyle(fontSize: 13, color: C.texto2)),
               ),
             ),
           ),
@@ -237,11 +240,13 @@ class PantallaConectado extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                servicio.visibles.length == 1 ? 'Dispositivo' : 'Dispositivos (${servicio.visibles.length})',
+                servicio.visibles.length == 1
+                    ? tr('Dispositivo')
+                    : tr('Dispositivos ({n})', {'n': servicio.visibles.length}),
                 style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
               ),
             ),
-            Boton('Agregar teléfono', alPulsar: () => agregarTelefono(context, servicio)),
+            Boton(tr('Agregar teléfono'), alPulsar: () => agregarTelefono(context, servicio)),
           ],
         ),
         const SizedBox(height: 18),

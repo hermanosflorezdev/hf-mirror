@@ -18,7 +18,7 @@ Toda contribución debe respetarlas:
 2. **Fluidez primero.** El objetivo es una latencia de 70 ms o menos y 60 fps estables. Si un cambio toca el camino del video, mide antes y después.
 3. **Grabar no recodifica.** La grabación copia los paquetes H.264/H.265 tal como llegan (remux).
 4. **Nada que instalar en el teléfono.** `scrcpy-server` se usa sin modificar y en la versión fija.
-5. **Interfaz en español**, con textos claros y sin tecnicismos.
+5. **Interfaz en español e inglés**, con textos claros y sin tecnicismos. Escribe cada texto en español dentro de `tr('…')` y agrega su versión en inglés en `app/lib/l10n/en.dart`; `test/idioma_test.dart` falla si falta alguno. Los textos nativos usan `T(L"es", L"en")`.
 6. **FFmpeg siempre con enlace dinámico** y en una compilación LGPL.
 
 ## Preparar el entorno

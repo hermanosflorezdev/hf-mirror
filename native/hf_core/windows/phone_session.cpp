@@ -23,9 +23,9 @@ struct PhoneSession::Gfx {
   std::string Init(HWND hwnd, int W, int H) {
     if (FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr,
                                  D3D11_CREATE_DEVICE_VIDEO_SUPPORT | D3D11_CREATE_DEVICE_BGRA_SUPPORT, nullptr, 0, D3D11_SDK_VERSION, &dev, nullptr, &ctx)))
-      return "La tarjeta gráfica no permite mostrar el video";
+      return TA("La tarjeta gráfica no permite mostrar el video", "The graphics card can't display the video");
     ComPtr<ID3D10Multithread> mt; if (SUCCEEDED(dev.As(&mt))) mt->SetMultithreadProtected(TRUE);
-    if (FAILED(dev.As(&vd)) || FAILED(ctx.As(&vc))) return "La tarjeta gráfica no procesa video";
+    if (FAILED(dev.As(&vd)) || FAILED(ctx.As(&vc))) return TA("La tarjeta gráfica no procesa video", "The graphics card can't process video");
     ComPtr<IDXGIDevice> xd; dev.As(&xd); ComPtr<IDXGIAdapter> ad; xd->GetAdapter(&ad);
     ComPtr<IDXGIFactory2> f; ad->GetParent(IID_PPV_ARGS(&f));
     ComPtr<IDXGIFactory5> f5; BOOL t = FALSE;
@@ -33,7 +33,7 @@ struct PhoneSession::Gfx {
     DXGI_SWAP_CHAIN_DESC1 d{}; d.Width = w = W; d.Height = h = H; d.Format = DXGI_FORMAT_B8G8R8A8_UNORM; d.SampleDesc.Count = 1;
     d.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; d.BufferCount = 3; d.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
     d.Flags = tear ? DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING : 0;
-    if (FAILED(f->CreateSwapChainForHwnd(dev.Get(), hwnd, &d, nullptr, nullptr, &sc))) return "No se pudo crear la imagen de la ventana";
+    if (FAILED(f->CreateSwapChainForHwnd(dev.Get(), hwnd, &d, nullptr, nullptr, &sc))) return TA("No se pudo crear la imagen de la ventana", "Couldn't create the window image");
     f->MakeWindowAssociation(hwnd, DXGI_MWA_NO_ALT_ENTER);
     return "";
   }
@@ -202,7 +202,7 @@ LRESULT PhoneSession::OnMessage(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_HF_REC: {
       bool was = ui_.rec != REC_NONE, now;
       ui_.rec = rec_state_; ui_.touches = touches_; ui_.seconds = rec_.Seconds();
-      ui_.rec_detail = std::to_wstring(std::min(vw_.load(), vh_.load())) + L"p · " + std::to_wstring(o_.fps) + L" fps" + (touches_ ? L" · toques visibles" : L"");
+      ui_.rec_detail = std::to_wstring(std::min(vw_.load(), vh_.load())) + L"p · " + std::to_wstring(o_.fps) + L" fps" + (touches_ ? T(L" · toques visibles", L" · taps shown") : L"");
       now = ui_.rec != REC_NONE;
       if (now) SetTimer(h, 2, 250, nullptr); else KillTimer(h, 2);
       Relayout(h);
@@ -216,11 +216,11 @@ LRESULT PhoneSession::OnMessage(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_MOVE: if (toast_ && IsWindowVisible(toast_)) ShowToast(h); break;
     case WM_HF_SHOT:
       if (w) ShotToClipboard(h);
-      Notice(w ? "Captura guardada en Imágenes y copiada" : "Error: no se pudo capturar"); return 0;
+      Notice(w ? TA("Captura guardada en Imágenes y copiada", "Screenshot saved to Pictures and copied") : TA("Error: no se pudo capturar", "Error: couldn't take the screenshot")); return 0;
     case WM_HF_CLIP: OnPhoneClipboard(h); return 0;
     case WM_HF_STATUS: {
       ui_.online = LOWORD(w) != 0; int fps = HIWORD(w), ms = (int)l; wchar_t b[64] = L"";
-      if (!ui_.online) wcscpy_s(b, L"Reconectando…");
+      if (!ui_.online) wcscpy_s(b, T(L"Reconectando…", L"Reconnecting…"));
       else if (ms > 0) swprintf_s(b, L"%d fps · %d ms", fps, ms);
       else swprintf_s(b, L"%d fps", fps);
       ui_.badge = b;
@@ -265,7 +265,7 @@ void PhoneSession::WindowThread() {
   });
   int n = MultiByteToWideChar(CP_UTF8, 0, title_.c_str(), -1, nullptr, 0);
   std::wstring t(n, 0); MultiByteToWideChar(CP_UTF8, 0, title_.c_str(), -1, t.data(), n); t.resize(n - 1);
-  ui_.model = t; ui_.badge = L"Conectando…";
+  ui_.model = t; ui_.badge = T(L"Conectando…", L"Connecting…");
   HWND h = CreateWindowExW(WS_EX_APPWINDOW, kClass, t.c_str(), WS_POPUP | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU | WS_CLIPCHILDREN, 60 + (int)(InterlockedIncrement(&g_windows) - 1) % 3 * 380, 10, 400, 700, nullptr, nullptr, inst, this);
   HWND v = CreateWindowExW(0, L"HFMirrorVideo", L"", WS_CHILD | WS_VISIBLE, 0, 0, 10, 10, h, nullptr, inst, nullptr);
   SetWindowLongPtrW(v, GWLP_USERDATA, (LONG_PTR)this);
@@ -310,7 +310,7 @@ void PhoneSession::Worker() {
       shown_ = false;
       err = Mirror(*g);
       bool on; { std::lock_guard<std::mutex> l(m_); on = online_; }
-      if (h265 && !shown_ && on && !closing_ && !g->lost) { o_.h265 = false; Notice("Este equipo no admite H.265: se usa H.264."); }
+      if (h265 && !shown_ && on && !closing_ && !g->lost) { o_.h265 = false; Notice(TA("Este equipo no admite H.265: se usa H.264.", "This PC doesn't support H.265: using H.264.")); }
       if (!closing_) { PostStatus(false, 0, 0); ev_(serial_, "reconectando", err, 0); }
     }
     std::unique_lock<std::mutex> l(m_);
@@ -359,32 +359,32 @@ std::string PhoneSession::Mirror(Gfx& g) {
   Adb(serial_, "shell rm -f /data/local/tmp/hf-mirror-4846*.jar");
   Adb(serial_, "push \"" + ExeDir() + "\\scrcpy-server\" " + gd.jar);
   gd.port = atoi(Adb(serial_, std::string("forward tcp:0 localabstract:scrcpy_") + scid).c_str());
-  if (!gd.port) return "No se pudo abrir el canal USB";
+  if (!gd.port) return TA("No se pudo abrir el canal USB", "Couldn't open the USB channel");
   // Margen del 8 %: con el limite exacto (60) el telefono descarta cuadros que llegan
   // apenas antes de tiempo. Medido en Fase 1: 59 fps con 60, 60,6 fps con 65.
   const int limite = o_.fps + o_.fps / 12;
   gd.proc = AdbStart(serial_, "shell CLASSPATH=" + gd.jar + " app_process / com.genymobile.scrcpy.Server 5.0.1 scid=" + scid +
       " log_level=info audio=false control=true tunnel_forward=true max_size=" + std::to_string(o_.max_size) +
       (o_.h265 ? " video_codec=h265" : "") + (o_.awake ? " stay_awake=true" : "") + " max_fps=" + std::to_string(limite) + " video_bit_rate=" + std::to_string(o_.bitrate));
-  if (!gd.proc) return "No se pudo ejecutar adb";
+  if (!gd.proc) return TA("No se pudo ejecutar adb", "Couldn't run adb");
   bool ok = false;
   for (int i = 0; i < 100 && !ok; i++) {
     SOCKET s = socket(AF_INET, SOCK_STREAM, 0);
-    { std::lock_guard<std::mutex> l(m_); if (closing_ || !online_) { closesocket(s); return "Teléfono desconectado"; } sock_ = s; }
+    { std::lock_guard<std::mutex> l(m_); if (closing_ || !online_) { closesocket(s); return TA("Teléfono desconectado", "Phone disconnected"); } sock_ = s; }
     DWORD to = 5000; setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (char*)&to, sizeof to);
     sockaddr_in a{}; a.sin_family = AF_INET; a.sin_port = htons((u_short)gd.port); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     char d;
     ok = connect(s, (sockaddr*)&a, sizeof a) == 0 && recv(s, &d, 1, 0) == 1;
     if (!ok) {
       { std::lock_guard<std::mutex> l(m_); closesocket(s); sock_ = INVALID_SOCKET; }
-      if (WaitForSingleObject(gd.proc, 100) == WAIT_OBJECT_0) return "El teléfono cerró el servidor de video";
+      if (WaitForSingleObject(gd.proc, 100) == WAIT_OBJECT_0) return TA("El teléfono cerró el servidor de video", "The phone closed the video server");
     }
   }
-  if (!ok) return "El teléfono no respondió";
+  if (!ok) return TA("El teléfono no respondió", "The phone didn't respond");
   int one = 1; setsockopt(sock_, IPPROTO_TCP, TCP_NODELAY, (char*)&one, sizeof one);
   {  // segundo socket: control (sin byte de prueba)
     SOCKET c = socket(AF_INET, SOCK_STREAM, 0); sockaddr_in a{}; a.sin_family = AF_INET; a.sin_port = htons((u_short)gd.port); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-    if (connect(c, (sockaddr*)&a, sizeof a)) { closesocket(c); return "No se abrió el canal de control"; }
+    if (connect(c, (sockaddr*)&a, sizeof a)) { closesocket(c); return TA("No se abrió el canal de control", "The control channel didn't open"); }
     setsockopt(c, IPPROTO_TCP, TCP_NODELAY, (char*)&one, sizeof one);
     ctl_.Open(c, [this](std::string t) {
       { std::lock_guard<std::mutex> l(m_); clips_.push_back(std::move(t)); }
@@ -392,20 +392,20 @@ std::string PhoneSession::Mirror(Gfx& g) {
     });
   }
   char name[65] = {}; uint8_t h[12];
-  if (!Recv(name, 64) || !Recv(h, 4)) return "Conexión incompleta";
-  if (BE32(h) != (o_.h265 ? 0x68323635u : 0x68323634u)) return "Códec de video inesperado";
+  if (!Recv(name, 64) || !Recv(h, 4)) return TA("Conexión incompleta", "Incomplete connection");
+  if (BE32(h) != (o_.h265 ? 0x68323635u : 0x68323634u)) return TA("Códec de video inesperado", "Unexpected video codec");
   DWORD no = 0; setsockopt(sock_, SOL_SOCKET, SO_RCVTIMEO, (char*)&no, sizeof no);  // pantalla quieta = sin datos
 
   gd.hw = av_hwdevice_ctx_alloc(AV_HWDEVICE_TYPE_D3D11VA);
-  if (!gd.hw) return "Sin memoria";
+  if (!gd.hw) return TA("Sin memoria", "Out of memory");
   auto* d11 = (AVD3D11VADeviceContext*)((AVHWDeviceContext*)gd.hw->data)->hwctx;
   d11->device = g.dev.Get(); d11->device->AddRef();
-  if (av_hwdevice_ctx_init(gd.hw) < 0) return "La tarjeta gráfica no decodifica video";
+  if (av_hwdevice_ctx_init(gd.hw) < 0) return TA("La tarjeta gráfica no decodifica video", "The graphics card can't decode video");
   const AVCodec* codec = avcodec_find_decoder(o_.h265 ? AV_CODEC_ID_HEVC : AV_CODEC_ID_H264);
   gd.ctx = avcodec_alloc_context3(codec);
   gd.ctx->hw_device_ctx = av_buffer_ref(gd.hw); gd.ctx->get_format = PickFormat;
   gd.ctx->flags |= AV_CODEC_FLAG_LOW_DELAY; gd.ctx->thread_count = 1; gd.ctx->extra_hw_frames = 2;
-  if (avcodec_open2(gd.ctx, codec, nullptr) < 0) return "No se abrió el decodificador";
+  if (avcodec_open2(gd.ctx, codec, nullptr) < 0) return TA("No se abrió el decodificador", "The decoder didn't open");
   gd.pkt = av_packet_alloc(); gd.fr = av_frame_alloc();
   LatencyMeter lat(serial_, g.dev.Get(), g.ctx.Get());
   std::vector<uint8_t> config, data;
@@ -415,7 +415,7 @@ std::string PhoneSession::Mirror(Gfx& g) {
   while (!closing_ && Recv(h, 12)) {
     if (h[0] & 0x80) { session_w = BE32(h + 4); session_h = BE32(h + 8); continue; }  // sesion nueva (giro): el tamano llega en el propio video
     uint64_t pf = (uint64_t)BE32(h) << 32 | BE32(h + 4); uint32_t len = BE32(h + 8);
-    if (!len || len > 64u * 1024 * 1024) return "Datos de video inválidos";
+    if (!len || len > 64u * 1024 * 1024) return TA("Datos de video inválidos", "Invalid video data");
     bool is_cfg = (pf >> 62) & 1;
     data.clear();
     if (!is_cfg) data.swap(config);  // SPS/PPS van delante del cuadro siguiente
@@ -424,11 +424,11 @@ std::string PhoneSession::Mirror(Gfx& g) {
     if (!Recv(data.data() + off, (int)len)) break;
     if (is_cfg) { rec_.Config(data.data(), data.size(), session_w, session_h, o_.h265); config.swap(data); continue; }
     rec_.Video(data.data() + off, len, (int64_t)(pf & ((1ull << 61) - 1)), (pf >> 61) & 1);
-    if (av_new_packet(gd.pkt, (int)data.size()) < 0) return "Sin memoria";
+    if (av_new_packet(gd.pkt, (int)data.size()) < 0) return TA("Sin memoria", "Out of memory");
     memcpy(gd.pkt->data, data.data(), data.size());
     gd.pkt->pts = gd.pkt->dts = (int64_t)(pf & ((1ull << 61) - 1));
     int rc = avcodec_send_packet(gd.ctx, gd.pkt); av_packet_unref(gd.pkt);
-    if (rc < 0) { if (o_.h265 && !shown) return "La tarjeta gráfica no decodifica H.265"; continue; }
+    if (rc < 0) { if (o_.h265 && !shown) return TA("La tarjeta gráfica no decodifica H.265", "The graphics card can't decode H.265"); continue; }
     while (avcodec_receive_frame(gd.ctx, gd.fr) == 0) {
       if (gd.fr->format == AV_PIX_FMT_D3D11) {
         if (gd.fr->width != vw_ || gd.fr->height != vh_) {  // primer cuadro o giro
@@ -441,7 +441,7 @@ std::string PhoneSession::Mirror(Gfx& g) {
         if (drawn && !shown) { shown = shown_ = true; if (screen_off_) ctl_.DisplayPower(false); ev_(serial_, "conectado", name, 0); }
       }
       av_frame_unref(gd.fr);
-      if (g.lost) return "Se reinició la tarjeta gráfica";
+      if (g.lost) return TA("Se reinició la tarjeta gráfica", "The graphics card was reset");
     }
     ULONGLONG t = GetTickCount64();
     if (t - t0 >= 1000) { 
@@ -451,7 +451,7 @@ std::string PhoneSession::Mirror(Gfx& g) {
       frames_ = 0; t0 = t;
     }
   }
-  return "Teléfono desconectado";
+  return TA("Teléfono desconectado", "Phone disconnected");
 }
 
 bool PhoneSession::Draw(Gfx& g, ID3D11Texture2D* t, UINT slice, int sw, int sh) {

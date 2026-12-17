@@ -7,8 +7,10 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pub_semver/pub_semver.dart';
 
+import '../l10n/idioma.dart';
+
 /// Igual que en pubspec.yaml (lo revisa una prueba).
-const versionApp = '1.0.1';
+const versionApp = '1.1.0';
 
 class NuevaVersion {
   NuevaVersion(this.version, this.url, this.sha256, this.obligatoria, this.notas);
@@ -23,7 +25,9 @@ class NuevaVersion {
       final j = jsonDecode(json) as Map<String, dynamic>;
       final v = Version.parse(j['version'] as String), u = Uri.parse(j['url'] as String);
       final h = (j['sha256'] as String).toLowerCase();
-      if (v <= Version.parse(actual) || !(permitida ?? propia)(u) || !RegExp(r'^[0-9a-f]{64}$').hasMatch(h)) return null;
+      if (v <= Version.parse(actual) || !(permitida ?? propia)(u) || !RegExp(r'^[0-9a-f]{64}$').hasMatch(h)) {
+        return null;
+      }
       return NuevaVersion(v, u, h, j['obligatoria'] == true, '${j['notas'] ?? ''}');
     } catch (_) {
       return null;
@@ -141,7 +145,7 @@ class Actualizaciones extends ChangeNotifier {
       }
       // Se revisa el archivo ya guardado.
       if ('${await sha256.bind(f.openRead()).first}' != n.sha256) {
-        throw const FormatException('El archivo llegó dañado. Inténtalo otra vez.');
+        throw FormatException(tr('El archivo llegó dañado. Inténtalo otra vez.'));
       }
       instalador = f;
       estado = EstadoAct.lista;
@@ -150,8 +154,8 @@ class Actualizaciones extends ChangeNotifier {
       error = e is FormatException
           ? e.message
           : e is FileSystemException
-          ? 'No se pudo guardar el archivo. Revisa el espacio del disco.'
-          : 'No se pudo descargar. Revisa tu internet e inténtalo otra vez.';
+          ? tr('No se pudo guardar el archivo. Revisa el espacio del disco.')
+          : tr('No se pudo descargar. Revisa tu internet e inténtalo otra vez.');
       estado = EstadoAct.error;
       try {
         await dir.delete(recursive: true);

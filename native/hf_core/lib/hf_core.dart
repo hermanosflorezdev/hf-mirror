@@ -43,8 +43,8 @@ class HfCore {
   static Future<void> capturar(String serial) => _metodos.invokeMethod('capturar', {'serial': serial});
 
   /// Ajustes comunes. Devuelve la carpeta donde se guardarán las grabaciones.
-  static Future<String> ajustes({required String carpeta, required bool mkv, required List<int> atajos}) async =>
-      (await _metodos.invokeMethod<String>('ajustes', {'carpeta': carpeta, 'mkv': mkv, 'atajos': List<Object>.of(atajos)}))!;
+  static Future<String> ajustes({required String carpeta, required bool mkv, required List<int> atajos, String idioma = 'es'}) async =>
+      (await _metodos.invokeMethod<String>('ajustes', {'carpeta': carpeta, 'mkv': mkv, 'atajos': List<Object>.of(atajos), 'idioma': idioma}))!;
 
   /// Cierra la app del todo, aunque esté en la bandeja.
   static Future<void> salir() => _metodos.invokeMethod('salir', <String, Object>{});

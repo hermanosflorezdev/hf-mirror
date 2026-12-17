@@ -5,6 +5,7 @@ import 'package:window_manager/legacy.dart';
 import '../services/telefonos.dart';
 import '../theme/tema.dart';
 import 'comunes.dart';
+import '../l10n/idioma.dart';
 
 const secciones = [
   ('Dispositivo', Iconos.telefono),
@@ -47,9 +48,9 @@ class BarraTitulo extends StatelessWidget {
             ),
           ),
         ),
-        _Control('Minimizar', '<path d="M1 6h10"/>', windowManager.minimize),
-        _Control('Maximizar', '<rect x="1.5" y="1.5" width="9" height="9"/>', _maximizar),
-        _Control('Cerrar', '<path d="M2 2l8 8M10 2l-8 8"/>', windowManager.close, rojo: true),
+        _Control(tr('Minimizar'), '<path d="M1 6h10"/>', windowManager.minimize),
+        _Control(tr('Maximizar'), '<rect x="1.5" y="1.5" width="9" height="9"/>', _maximizar),
+        _Control(tr('Cerrar'), '<path d="M2 2l8 8M10 2l-8 8"/>', windowManager.close, rojo: true),
       ],
     ),
   );
@@ -85,11 +86,11 @@ class Menu extends StatelessWidget {
 
   (String, Color) get _estado {
     final t = telefono;
-    if (cuantos > 1) return ('$cuantos teléfonos conectados', C.menta);
-    if (t == null) return ('Sin dispositivo', C.texto2);
-    if (t.conectado) return (t.wifi ? 'Conectado por Wi-Fi' : 'Conectado por USB', C.menta);
-    if (t.estado == 'unauthorized') return ('Esperando permiso', C.aviso);
-    return ('Sin conexión', C.texto2);
+    if (cuantos > 1) return (tr('{n} teléfonos conectados', {'n': cuantos}), C.menta);
+    if (t == null) return (tr('Sin dispositivo'), C.texto2);
+    if (t.conectado) return (t.wifi ? tr('Conectado por Wi-Fi') : tr('Conectado por USB'), C.menta);
+    if (t.estado == 'unauthorized') return (tr('Esperando permiso'), C.aviso);
+    return (tr('Sin conexión'), C.texto2);
   }
 
   Widget _opcion(int i) {
@@ -110,7 +111,7 @@ class Menu extends StatelessWidget {
                 Trazo(secciones[i].$2, color: color),
                 const SizedBox(width: 12),
                 Text(
-                  secciones[i].$1,
+                  tr(secciones[i].$1),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: color),
                 ),
               ],

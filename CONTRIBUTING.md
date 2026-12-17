@@ -18,7 +18,7 @@ Every contribution must follow them:
 2. **Smoothness first.** The target is 70 ms of latency or less and a steady 60 fps. If a change touches the video path, measure before and after.
 3. **Recording does not re-encode.** Recording copies the H.264/H.265 packets exactly as they arrive (remux).
 4. **Nothing to install on the phone.** `scrcpy-server` is used unmodified and at the pinned version.
-5. **Interface in Spanish**, with clear wording and no jargon.
+5. **Interface in Spanish and English**, with clear wording and no jargon. Write each text in Spanish inside `tr('…')` and add its English version to `app/lib/l10n/en.dart`; `test/idioma_test.dart` fails if one is missing. Native texts use `T(L"es", L"en")`.
 6. **FFmpeg is always dynamically linked** and uses an LGPL build.
 
 ## Setting up the environment

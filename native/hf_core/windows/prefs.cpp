@@ -5,6 +5,7 @@
 #include <shlobj.h>
 #include <shobjidl.h>
 #include <wrl/client.h>
+#include <atomic>
 #include <mutex>
 using Microsoft::WRL::ComPtr;
 namespace hf {
@@ -12,6 +13,10 @@ static std::mutex g_m;
 static std::string g_folder;
 static bool g_mkv = false;
 static int g_keys[KEY_COUNT] = {MOD_CTRL_BIT | 'R', MOD_CTRL_BIT | 'S', MOD_CTRL_BIT | 'H', MOD_CTRL_BIT | 'B', VK_F11};
+
+static std::atomic<bool> g_en{PRIMARYLANGID(GetUserDefaultUILanguage()) != LANG_SPANISH};
+void SetEnglish(bool on) { g_en = on; }
+bool English() { return g_en; }
 
 void SetPrefs(const std::string& f, bool mkv, const std::vector<int>& keys) {
   std::lock_guard<std::mutex> l(g_m);
@@ -52,8 +57,9 @@ static std::vector<std::string> Pick(HWND owner, const std::wstring& title, bool
   ComPtr<IFileOpenDialog> d;
   if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&d)))) return out;
   static const COMDLG_FILTERSPEC apk[] = {{L"Apps de Android (*.apk)", L"*.apk"}};
+  static const COMDLG_FILTERSPEC apk_en[] = {{L"Android apps (*.apk)", L"*.apk"}};
   d->SetOptions(FOS_FORCEFILESYSTEM | (folder ? FOS_PICKFOLDERS : FOS_FILEMUSTEXIST | FOS_ALLOWMULTISELECT));
-  if (!folder) d->SetFileTypes(1, apk);
+  if (!folder) d->SetFileTypes(1, English() ? apk_en : apk);
   d->SetTitle(title.c_str());
   ComPtr<IShellItemArray> a;
   DWORD n = 0;
@@ -73,7 +79,7 @@ std::string PickFolder(HWND owner, const std::wstring& title) {
   auto v = Pick(owner, title, true);
   return v.empty() ? "" : v[0];
 }
-std::vector<std::string> PickApk(HWND owner) { return Pick(owner, L"Elegir APK para instalar", false); }
+std::vector<std::string> PickApk(HWND owner) { return Pick(owner, T(L"Elegir APK para instalar", L"Choose an APK to install"), false); }
 
 void SetAutostart(bool on) {
   HKEY k;
@@ -101,9 +107,9 @@ void ShowTray(HWND h, UINT msg, bool on) {
 }
 int TrayMenu(HWND h) {
   HMENU m = CreatePopupMenu();
-  AppendMenuW(m, MF_STRING, 1, L"Abrir HF Mirror");
+  AppendMenuW(m, MF_STRING, 1, T(L"Abrir HF Mirror", L"Open HF Mirror"));
   AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
-  AppendMenuW(m, MF_STRING, 2, L"Salir");
+  AppendMenuW(m, MF_STRING, 2, T(L"Salir", L"Quit"));
   SetMenuDefaultItem(m, 1, FALSE);
   POINT p;
   GetCursorPos(&p);

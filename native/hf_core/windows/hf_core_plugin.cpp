@@ -71,12 +71,13 @@ HfCorePlugin::HfCorePlugin(flutter::PluginRegistrarWindows* r) {
       if (i != a->end() && std::holds_alternative<EncodableList>(i->second))
         for (auto& v : std::get<EncodableList>(i->second)) if (std::holds_alternative<int32_t>(v)) keys.push_back(std::get<int32_t>(v));
       hf::SetPrefs(str("carpeta"), yes("mkv"), keys);
+      hf::SetEnglish(str("idioma") == "en");
       for (auto& s : sessions_) s.second->RefreshTips();
       res->Success(EncodableValue(hf::RecordFolder()));
       return;
     }
     if (mn == "salir") { PostMessageW(msg_, wm_quit_, 0, 0); res->Success(); return; }
-    if (mn == "elegirCarpeta") { res->Success(EncodableValue(hf::PickFolder(GetAncestor(view_, GA_ROOT), L"Carpeta para las grabaciones"))); return; }
+    if (mn == "elegirCarpeta") { res->Success(EncodableValue(hf::PickFolder(GetAncestor(view_, GA_ROOT), hf::T(L"Carpeta para las grabaciones", L"Folder for recordings")))); return; }
     if (mn == "elegirApk") { EncodableList l; for (auto& s : hf::PickApk(GetAncestor(view_, GA_ROOT))) l.push_back(EncodableValue(s)); res->Success(EncodableValue(l)); return; }
     if (mn == "bandeja") {
       bool on = yes("activo");
@@ -94,7 +95,7 @@ HfCorePlugin::HfCorePlugin(flutter::PluginRegistrarWindows* r) {
     auto flag = [&](const char* k, bool d) { auto i = a->find(EncodableValue(k)); return i != a->end() && std::holds_alternative<bool>(i->second) ? std::get<bool>(i->second) : d; };
     if (call.method_name() == "abrir") {
       if (sessions_.count(serial)) sessions_[serial]->Focus();
-      else if (!dev || dev->state != "device") { res->Error("no_listo", "El teléfono no está listo"); return; }
+      else if (!dev || dev->state != "device") { res->Error("no_listo", hf::TA("El teléfono no está listo", "The phone isn't ready")); return; }
       else {
         hf::MirrorOptions o; o.max_size = num("maxSize", 2400); o.fps = num("fps", 60); o.bitrate = num("bitrate", 8000000);
         o.control = flag("control", true); o.screen_off = flag("apagar", false); o.clipboard = flag("portapapeles", true); o.touches = flag("toques", true); o.audio = flag("audio", true);

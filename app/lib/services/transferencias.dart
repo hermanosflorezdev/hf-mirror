@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:hf_core/hf_core.dart';
 
+import '../l10n/idioma.dart';
 import 'adb.dart';
 
 enum EstadoT { espera, copiando, instalando, listo, error, cancelado }
@@ -32,7 +33,7 @@ String tamano(int b) {
       : b < 1073741824
       ? (b / 1048576, 'MB')
       : (b / 1073741824, 'GB');
-  return '${n >= 10 || u == 'KB' ? n.round() : n.toStringAsFixed(1).replaceAll('.', ',')} $u';
+  return '${n >= 10 || u == 'KB' ? n.round() : decimal(n, 1)} $u';
 }
 
 const _imagenes = {'jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'heif', 'bmp', 'dng', 'avif'};
@@ -169,10 +170,10 @@ class Transferencias extends ChangeNotifier {
             t.motivo = e is ErrorSync
                 ? e.texto
                 : e is FileSystemException && e.osError?.errorCode == 112
-                ? 'No hay espacio en el PC'
+                ? tr('No hay espacio en el PC')
                 : e is FileSystemException
-                ? 'No se pudo leer o guardar el archivo en el PC'
-                : 'No se pudo copiar';
+                ? tr('No se pudo leer o guardar el archivo en el PC')
+                : tr('No se pudo copiar');
           }
         }
         t._cortar = null;
@@ -206,7 +207,7 @@ class Transferencias extends ChangeNotifier {
       t.destino = '$dir/${_conNumero(nombre, i)}';
       final r = await Adb.shell(t.serial, '[ -e ${Adb.q(t.destino)} ] && echo si || echo no');
       if (r.trim() == 'no') break;
-      if (r.trim() != 'si') throw ErrorSync('El teléfono no está conectado');
+      if (r.trim() != 'si') throw ErrorSync(tr('El teléfono no está conectado'));
     }
     final s = await Sync.abrir(t.serial);
     t._cortar = s.cerrar;
@@ -273,8 +274,9 @@ class AvisosVentana {
       HfCore.aviso(
         x.serial,
         x.estado == EstadoT.instalando
-            ? 'Instalando ${x.nombre}… Si el teléfono pregunta, acepta.'
-            : '${x.alTelefono ? 'Enviando' : 'Copiando'} ${(x.fraccion * 100).round()} %${faltan > 1 ? ' · faltan $faltan' : ''}',
+            ? tr('Instalando {nombre}… Si el teléfono pregunta, acepta.', {'nombre': x.nombre})
+            : '${x.alTelefono ? tr('Enviando') : tr('Copiando')} ${(x.fraccion * 100).round()} %'
+                  '${faltan > 1 ? tr(' · faltan {n}', {'n': faltan}) : ''}',
       );
     }
   }
@@ -286,19 +288,19 @@ class AvisosVentana {
     final n = _listos.remove(x.serial) ?? 0, f = _fallos.remove(x.serial);
     final dir = x.destino.contains('/') ? x.destino.substring(0, x.destino.lastIndexOf('/')) : '';
     final donde = !x.alTelefono
-        ? ' en el PC'
+        ? tr(' en el PC')
         : switch (dir) {
-            '/sdcard/Download' => ' en Descargas del teléfono',
-            '/sdcard/Pictures/HF Mirror' => ' en la Galería, álbum HF Mirror',
-            _ => ' en el teléfono',
+            '/sdcard/Download' => tr(' en Descargas del teléfono'),
+            '/sdcard/Pictures/HF Mirror' => tr(' en la Galería, álbum HF Mirror'),
+            _ => tr(' en el teléfono'),
           };
     final texto = f != null
-        ? 'Error: $f'
+        ? tr('Error: {motivo}', {'motivo': f})
         : n == 0
-        ? 'Cancelado'
+        ? tr('Cancelado')
         : x.apk && n == 1
-        ? 'App instalada: ${x.nombre}'
-        : '$n ${n == 1 ? 'archivo' : 'archivos'}$donde';
+        ? tr('App instalada: {nombre}', {'nombre': x.nombre})
+        : '${n == 1 ? tr('1 archivo') : tr('{n} archivos', {'n': n})}$donde';
     HfCore.aviso(x.serial, texto);
   }
 }

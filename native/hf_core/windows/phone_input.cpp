@@ -105,8 +105,8 @@ void PhoneSession::RotatePhone() {
       for (int i = 0; i < 20 && (vw_ > vh_) == wide && !closing_; i++) Sleep(100);
       bool turned = (vw_ > vh_) != wide, off = rot_orig_ != "free";
       if (!turned || off)
-        Notice(std::string(turned ? "" : "Esta app no permite girar. ") +
-               (off ? "El giro automático está apagado: actívalo en el teléfono para que gire solo." : ""));
+        Notice(std::string(turned ? "" : TA("Esta app no permite girar. ", "This app doesn't allow rotation. ")) +
+               (off ? TA("El giro automático está apagado: actívalo en el teléfono para que gire solo.", "Auto-rotate is off: turn it on on the phone so it rotates by itself.") : ""));
     }
     rot_busy_ = false;
   });

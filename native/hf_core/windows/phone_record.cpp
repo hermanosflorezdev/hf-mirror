@@ -293,7 +293,7 @@ std::string PhoneSession::TakeShot() {
   ctx->Unmap(st.Get(), 0);
   std::string dir = MediaFolder(true);
   if (dir.empty()) return "";
-  std::string path = FreeName(dir + "\\Captura " + NowName(), ".png");
+  std::string path = FreeName(dir + TA("\\Captura ", "\\Screenshot ") + NowName(), ".png");
   ULONG_PTR tok;
   Gdiplus::GdiplusStartupInput in;
   Gdiplus::GdiplusStartup(&tok, &in, nullptr);

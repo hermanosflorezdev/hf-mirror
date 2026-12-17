@@ -10,6 +10,7 @@ import '../theme/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/conectar.dart';
 import 'archivos.dart';
+import '../l10n/idioma.dart';
 
 const _filtros = ['Todo', 'Fotos', 'Videos', 'Capturas'];
 const _meses = [
@@ -30,10 +31,10 @@ const _meses = [
 String grupoDe(DateTime f, DateTime hoy) {
   final d = DateTime(hoy.year, hoy.month, hoy.day).difference(DateTime(f.year, f.month, f.day)).inHours;
   final dias = (d / 24).round();
-  if (dias <= 0) return 'Hoy';
-  if (dias == 1) return 'Ayer';
-  if (dias < 7) return 'Esta semana';
-  return '${_meses[f.month - 1]} ${f.year}';
+  if (dias <= 0) return tr('Hoy');
+  if (dias == 1) return tr('Ayer');
+  if (dias < 7) return tr('Esta semana');
+  return '${tr(_meses[f.month - 1])} ${f.year}';
 }
 
 /// Pantalla 10: galería del teléfono.
@@ -125,13 +126,13 @@ class _PantallaFotosState extends State<PantallaFotos> {
     alignment: WrapAlignment.spaceBetween,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      const Column(
+      Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Fotos y videos', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+          Text(tr('Fotos y videos'), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
           SizedBox(height: 4),
           Text(
-            'La galería del teléfono, lista para copiar al PC en su calidad original.',
+            tr('La galería del teléfono, lista para copiar al PC en su calidad original.'),
             style: TextStyle(fontSize: 13, color: C.texto2),
           ),
         ],
@@ -155,7 +156,7 @@ class _PantallaFotosState extends State<PantallaFotos> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     child: Text(
-                      _filtros[i],
+                      tr(_filtros[i]),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: i == _filtro ? FontWeight.w600 : FontWeight.w400,
@@ -182,32 +183,32 @@ class _PantallaFotosState extends State<PantallaFotos> {
       children: [
         Expanded(
           child: Text(
-            '${_sel.length} ${_sel.length == 1 ? 'seleccionado' : 'seleccionados'} · '
+            '${_sel.length == 1 ? tr('1 seleccionado') : tr('{n} seleccionados', {'n': _sel.length})} · '
             '${tamano(_sel.fold(0, (a, m) => a + m.bytes))}',
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFFCFF5E3)),
           ),
         ),
-        Boton('Quitar selección', alPulsar: () => setState(_sel.clear)),
+        Boton(tr('Quitar selección'), alPulsar: () => setState(_sel.clear)),
         const SizedBox(width: 12),
-        Boton('Copiar al PC', principal: true, alPulsar: t == null ? null : _copiar),
+        Boton(tr('Copiar al PC'), principal: true, alPulsar: t == null ? null : _copiar),
       ],
     ),
   );
 
   Widget _vacio() {
     final (texto, boton) = t == null
-        ? ('Conecta el teléfono para ver su galería', false)
+        ? (tr('Conecta el teléfono para ver su galería'), false)
         : _fallo
-        ? ('No se pudo leer la galería del teléfono', true)
+        ? (tr('No se pudo leer la galería del teléfono'), true)
         : _medios == null || _cargando
-        ? ('Leyendo la galería…', false)
-        : ('No hay nada para mostrar', false);
+        ? (tr('Leyendo la galería…'), false)
+        : (tr('No hay nada para mostrar'), false);
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(texto, style: const TextStyle(fontSize: 14, color: C.texto2)),
-          if (boton) ...[const SizedBox(height: 16), Boton('Intentar de nuevo', alPulsar: _cargar)],
+          if (boton) ...[const SizedBox(height: 16), Boton(tr('Intentar de nuevo'), alPulsar: _cargar)],
         ],
       ),
     );
@@ -309,7 +310,7 @@ class _CeldaState extends State<_Celda> {
   Widget build(BuildContext context) => Semantics(
     button: true,
     selected: widget.marcada,
-    label: widget.m.video ? 'Video' : 'Foto',
+    label: widget.m.video ? tr('Video') : tr('Foto'),
     child: GestureDetector(
       onTap: widget.alPulsar,
       child: Container(
