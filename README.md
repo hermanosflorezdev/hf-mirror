@@ -24,7 +24,7 @@
 HF Mirror is a Windows app by **Hermanos Florez Dev S.A.S.** It uses the same proven approach as [scrcpy](https://github.com/Genymobile/scrcpy): a small server is pushed to the phone over ADB and removed when you disconnect. There is nothing to install on the phone; you only need to turn on USB debugging.
 
 <p align="center">
-  <img src="docs/capturas/conectado.png" alt="Two connected phones" width="800">
+  <img src="docs/capturas/en/conectado.png" alt="Two connected phones" width="800">
 </p>
 
 ## Features
@@ -44,11 +44,11 @@ HF Mirror is a Windows app by **Hermanos Florez Dev S.A.S.** It uses the same pr
 - **100% local**: no server, no accounts, no telemetry. The only optional connection is to check for updates.
 
 <p align="center">
-  <img src="docs/capturas/inicio.png" alt="Home screen" width="49%">
-  <img src="docs/capturas/portapapeles.png" alt="Shared clipboard" width="49%">
+  <img src="docs/capturas/en/inicio.png" alt="Home screen" width="49%">
+  <img src="docs/capturas/en/portapapeles.png" alt="Shared clipboard" width="49%">
 </p>
 <p align="center">
-  <img src="docs/capturas/herramientas.png" alt="Tools" width="80%">
+  <img src="docs/capturas/en/herramientas.png" alt="Tools" width="80%">
 </p>
 
 ## Requirements

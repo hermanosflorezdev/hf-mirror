@@ -54,7 +54,13 @@ void main() {
           final s = Telefonos()
             ..historial.addAll([
               Copia('https://hermanosflorez.com/portafolio', true),
-              Copia('Hola, te envío la cotización en un momento. ' * 4, false),
+              Copia(
+                (idioma == Idioma.en
+                        ? 'Hi, I will send you the quote in a moment. '
+                        : 'Hola, te envío la cotización en un momento. ') *
+                    4,
+                false,
+              ),
             ]);
           s.grabaciones.carpeta = r'C:\no\existe\Videos\HF Mirror';
           s.grabaciones.lista = [
