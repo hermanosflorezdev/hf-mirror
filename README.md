@@ -5,117 +5,123 @@
 <h1 align="center">HF Mirror</h1>
 
 <p align="center">
-  Ve, controla y graba la pantalla de tu teléfono Android desde Windows.<br>
-  Por cable USB o por Wi-Fi local. Gratis, sin cuentas y sin internet.
+  View, control and record your Android phone's screen from Windows.<br>
+  Over a USB cable or local Wi-Fi. Free, with no accounts and no internet needed.
 </p>
 
 <p align="center">
-  <a href="https://hfmirror.hermanosflorez.com">Sitio web</a> ·
-  <a href="../../releases/latest">Descargar</a> ·
-  <a href="LICENSE">Licencia Apache 2.0</a>
+  <a href="https://hfmirror.hermanosflorez.com">Website</a> ·
+  <a href="../../releases/latest">Download</a> ·
+  <a href="LICENSE">Apache 2.0 License</a>
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.es.md">Español</a>
 </p>
 
 ---
 
-HF Mirror es un programa para Windows de **Hermanos Florez Dev S.A.S.** Usa el mismo enfoque probado de [scrcpy](https://github.com/Genymobile/scrcpy): un servidor pequeño que se sube al teléfono por ADB y se borra al desconectar. No hay que instalar nada en el teléfono, solo activar la depuración USB.
+HF Mirror is a Windows app by **Hermanos Florez Dev S.A.S.** It uses the same proven approach as [scrcpy](https://github.com/Genymobile/scrcpy): a small server is pushed to the phone over ADB and removed when you disconnect. There is nothing to install on the phone; you only need to turn on USB debugging.
 
 <p align="center">
-  <img src="docs/capturas/conectado.png" alt="Dos teléfonos conectados" width="800">
+  <img src="docs/capturas/conectado.png" alt="Two connected phones" width="800">
 </p>
 
-## Funciones
+## Features
 
-- **Espejo en vivo** con decodificación en GPU (D3D11VA). Apunta a 60 fps y a menos de 70 ms de latencia; llega a 120 fps si el teléfono los da.
-- **Control con mouse y teclado**: toques, gestos, rueda, texto con tildes y atajos.
-- **Botones** Atrás, Inicio, Recientes, Volumen, Girar y Pantalla completa. Opción para apagar la pantalla del teléfono mientras se refleja.
-- **Calidad**: Fluido (720p60), Equilibrado (1080p60) y Máxima (nativa, hasta 120 fps).
-- **Grabar pantalla a MP4 sin recodificar**: copia el video tal como llega del teléfono, así que grabar no baja la fluidez. Incluye el audio del teléfono en Android 11 o superior.
-- **Mostrar los toques en la grabación**; al terminar, el ajuste del teléfono vuelve a como estaba.
-- **Captura de pantalla** a PNG, que también se copia al portapapeles de Windows.
-- **Portapapeles de texto compartido** entre el PC y todos los teléfonos conectados.
-- **Archivos**: explorador doble PC ↔ teléfono con cola, progreso y velocidad. También puedes arrastrar archivos a la ventana del teléfono; los `.apk` se instalan solos.
-- **Fotos y videos** del teléfono, para copiar al PC en su calidad original.
-- **Herramientas**: info del teléfono (batería, temperatura, almacenamiento), Wi-Fi local y varios teléfonos a la vez, cada uno en su propia ventana.
-- **Recuperación automática**: si algo falla, la app se vuelve a abrir sola y reconecta los teléfonos.
-- **100 % local**: no tiene servidor, cuentas ni telemetría. La única conexión opcional es para buscar actualizaciones.
+- **Live mirroring** with GPU decoding (D3D11VA). It targets 60 fps and under 70 ms of latency, and reaches 120 fps if the phone supports it.
+- **Mouse and keyboard control**: taps, gestures, scroll wheel, text with accented characters, and shortcuts.
+- **Buttons** for Back, Home, Recents, Volume, Rotate and Full screen. You can also turn off the phone's screen while mirroring.
+- **Quality**: Smooth (720p60), Balanced (1080p60) and Maximum (native resolution, up to 120 fps).
+- **Screen recording to MP4 without re-encoding**: the video is saved exactly as it arrives from the phone, so recording does not affect smoothness. Includes the phone's audio on Android 11 or later.
+- **Show touches in the recording**; when you finish, the phone's setting goes back to how it was.
+- **Screenshots** to PNG, also copied to the Windows clipboard.
+- **Shared text clipboard** between the PC and all connected phones.
+- **Files**: a dual-pane PC ↔ phone explorer with a queue, progress and speed. You can also drag files onto the phone window; `.apk` files are installed automatically.
+- **Photos and videos** from the phone, ready to copy to the PC in their original quality.
+- **Tools**: phone info (battery, temperature, storage), local Wi-Fi, and several phones at once, each in its own window.
+- **Automatic recovery**: if something fails, the app reopens by itself and reconnects the phones.
+- **100% local**: no server, no accounts, no telemetry. The only optional connection is to check for updates.
 
 <p align="center">
-  <img src="docs/capturas/inicio.png" alt="Pantalla de inicio" width="49%">
-  <img src="docs/capturas/portapapeles.png" alt="Portapapeles compartido" width="49%">
+  <img src="docs/capturas/inicio.png" alt="Home screen" width="49%">
+  <img src="docs/capturas/portapapeles.png" alt="Shared clipboard" width="49%">
 </p>
 <p align="center">
-  <img src="docs/capturas/herramientas.png" alt="Herramientas" width="80%">
+  <img src="docs/capturas/herramientas.png" alt="Tools" width="80%">
 </p>
 
-## Requisitos
+## Requirements
 
 | | |
 |---|---|
-| PC | Windows 10 o 11 de 64 bits, con una GPU compatible con Direct3D 11 |
-| Teléfono | Android 5.0 o superior (audio: Android 11 o superior) |
-| En el teléfono | Opciones de desarrollador → **Depuración USB** activada |
-| Conexión | Cable USB de datos, o Wi-Fi local (se activa una vez con el cable o con el código QR de Android 11+) |
+| PC | 64-bit Windows 10 or 11, with a Direct3D 11 compatible GPU |
+| Phone | Android 5.0 or later (audio: Android 11 or later) |
+| On the phone | Developer options → **USB debugging** turned on |
+| Connection | USB data cable, or local Wi-Fi (set up once with the cable or with the QR code on Android 11+) |
 
-## Instalar
+## Install
 
-Descarga `HFMirror-Setup-x.y.z.exe` desde [Releases](../../releases/latest) y ábrelo. El instalador no es de la Microsoft Store y no está firmado. Por eso Windows puede mostrar «Windows protegió su PC»: elige **Más información → Ejecutar de todas formas**.
+Download `HFMirror-Setup-x.y.z.exe` from [Releases](../../releases/latest) and open it. The installer does not come from the Microsoft Store and is not signed, so Windows may show "Windows protected your PC": choose **More info → Run anyway**.
 
-## Compilar
+## Build
 
-### Lo que necesitas
+### What you need
 
-- Windows 10 u 11 de 64 bits.
-- [Flutter](https://docs.flutter.dev/get-started/install/windows/desktop) **3.50.1**, con el soporte de escritorio de Windows activado.
-- Visual Studio 2022 o posterior, con la carga de trabajo **Desarrollo para el escritorio con C++** (MSVC y Windows SDK).
-- [Inno Setup 6](https://jrsoftware.org/isinfo.php), solo para crear el instalador: `winget install JRSoftware.InnoSetup`.
+- 64-bit Windows 10 or 11.
+- [Flutter](https://docs.flutter.dev/get-started/install/windows/desktop) **3.50.1**, with Windows desktop support enabled.
+- Visual Studio 2022 or later, with the **Desktop development with C++** workload (MSVC and Windows SDK).
+- [Inno Setup 6](https://jrsoftware.org/isinfo.php), only to create the installer: `winget install JRSoftware.InnoSetup`.
 
-### Pasos
+### Steps
 
 ```powershell
 git clone https://github.com/hermanosflorezdev/hf-mirror.git
 cd hf-mirror
 
-# 1. Descarga scrcpy-server, platform-tools (adb) y FFmpeg en versiones fijas
-#    y verifica su SHA-256. Quedan en third_party\ (no se suben al repositorio).
+# 1. Downloads pinned versions of scrcpy-server, platform-tools (adb) and FFmpeg
+#    and verifies their SHA-256. They go in third_party\ (not committed to the repository).
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 
-# 2. Ejecuta la app
+# 2. Run the app
 cd app
 flutter pub get
 flutter run -d windows
 
-# 3. Pruebas
+# 3. Tests
 flutter test
 ```
 
-Para crear el instalador:
+To create the installer, from the repository root:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File installer\crear.ps1 -Notas "- Cambio 1"
+powershell -ExecutionPolicy Bypass -File installer\crear.ps1 -Notas "- Change 1"
 ```
 
-El instalador y el `version.json` quedan en `installer\salida\`. Los símbolos de depuración (`.pdb`) quedan en `installer\simbolos\<versión>\`; no se entregan, pero sirven para leer los volcados de fallo que la app guarda en `%APPDATA%\HF Mirror\fallos`.
+The installer and `version.json` are written to `installer\salida\`. Debug symbols (`.pdb`) are written to `installer\simbolos\<version>\`; they are not shipped, but they are needed to read the crash dumps the app saves in `%APPDATA%\HF Mirror\fallos`.
 
-Las versiones fijas y sus SHA-256 están en [`third_party/VERSIONES.md`](third_party/VERSIONES.md).
+The pinned versions and their SHA-256 hashes are listed in [`third_party/VERSIONES.md`](third_party/VERSIONES.md).
 
-### Estructura
+### Structure
 
 ```
-app/                 Interfaz Flutter (Windows)
-native/hf_core/      Plugin C++: ADB, protocolo scrcpy, FFmpeg (D3D11VA), ventanas del teléfono, grabación
-  reloj/             Código del pequeño .dex que mide la latencia (third_party/reloj/hf-reloj.dex)
-scripts/setup.ps1    Descarga las dependencias de terceros
-installer/           Inno Setup (hfmirror.iss) y script de empaque (crear.ps1)
-diseno/  logo/       Diseño de referencia y marca
-landing/             Sitio web estático (hfmirror.hermanosflorez.com)
+app/                 Flutter UI (Windows)
+native/hf_core/      C++ plugin: ADB, scrcpy protocol, FFmpeg (D3D11VA), phone windows, recording
+  reloj/             Source of the small .dex that measures latency (third_party/reloj/hf-reloj.dex)
+scripts/setup.ps1    Downloads the third-party dependencies
+installer/           Inno Setup (hfmirror.iss) and packaging script (crear.ps1)
+diseno/  logo/       Reference design and branding
+landing/             Static website (hfmirror.hermanosflorez.com)
 ```
 
-## Contribuir
+## Contributing
 
-Las contribuciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un *pull request*. Para reportar una vulnerabilidad, sigue [SECURITY.md](SECURITY.md) y no abras un *issue* público.
+Contributions are welcome, in English or Spanish. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. To report a vulnerability, follow [SECURITY.md](SECURITY.md) and do not open a public issue.
 
-## Licencia
+Maintained by Hernan Florez ([@hernanflorezs](https://github.com/hernanflorezs)).
 
-HF Mirror se distribuye bajo la [licencia Apache 2.0](LICENSE). © 2026 Hermanos Florez Dev S.A.S.
+## License
 
-Usa software de terceros (scrcpy, FFmpeg, Android platform-tools y las fuentes Inter y Space Grotesk); sus licencias y créditos están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). «Android» es una marca de Google LLC. HF Mirror no está afiliado a Google ni a Genymobile.
+HF Mirror is distributed under the [Apache 2.0 License](LICENSE). © 2026 Hermanos Florez Dev S.A.S.
+
+It uses third-party software (scrcpy, FFmpeg, Android platform-tools, and the Inter and Space Grotesk fonts); their licenses and credits are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). "Android" is a trademark of Google LLC. HF Mirror is not affiliated with Google or Genymobile.
