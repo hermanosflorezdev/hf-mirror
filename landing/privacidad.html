@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var k="hfmirror-idioma",e=null;try{e=localStorage.getItem(k)}catch(x){}if(!e){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;if(/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();e=l.slice(0,2)==="es"?"es":"en"}if(e!=="es")location.replace("en/privacy.html"+location.hash)})();</script>
+<link rel="alternate" hreflang="es" href="https://hfmirror.hermanosflorez.com/privacidad.html">
+<link rel="alternate" hreflang="en" href="https://hfmirror.hermanosflorez.com/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://hfmirror.hermanosflorez.com/en/privacy.html">
 <title>Política de privacidad · HF Mirror</title>
-<meta name="description" content="Qué datos usa HF Mirror y esta página. Resumen: tus datos no salen de tu PC.">
+<meta name="description" content="Qué datos usa HF Mirror y esta página. Resumen: tus datos no salen de tu PC, y el código es abierto para que lo compruebes.">
 <meta name="theme-color" content="#0E1014">
 <link rel="canonical" href="https://hfmirror.hermanosflorez.com/privacidad.html">
 <link rel="icon" href="recursos/hf-mirror-icono.svg" type="image/svg+xml">
 <link rel="alternate icon" href="recursos/hf-mirror.ico">
-<link rel="stylesheet" href="estilos.css?v=3">
-<script src="cookies.js?v=3" defer></script>
+<link rel="stylesheet" href="estilos.css?v=5">
+<script src="cookies.js?v=5" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
     <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
 
+    <symbol id="i-idioma" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="r-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="r-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
 
     <symbol id="r-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.8 2.3 4.6 5 4.8"/></symbol>
@@ -36,9 +43,16 @@
     <nav class="menu" aria-label="Secciones">
       <a href="./#funciones">Funciones</a>
       <a href="./#privacidad">Privacidad</a>
+      <a href="./#codigo">Código abierto</a>
       <a href="./#empezar">Cómo empezar</a>
       <a href="./#preguntas">Preguntas</a>
     </nav>
+    <a class="boton boton-chico boton-idioma" href="en/privacy.html" hreflang="en" lang="en" data-idioma="en" aria-label="English version" title="English">
+      <svg class="ico"><use href="#i-idioma"/></svg><span>EN</span>
+    </a>
+    <a class="boton boton-chico boton-github" href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank" aria-label="Código en GitHub">
+      <svg class="ico"><use href="#r-github"/></svg><span class="extra">GitHub</span>
+    </a>
     <a class="boton boton-principal boton-chico" href="./#descargar">
       <svg class="ico"><use href="#i-descargar"/></svg><span>Descargar<span class="extra"> gratis</span></span>
     </a>
@@ -49,9 +63,9 @@
     <a class="volver" href="./"><svg class="ico"><use href="#i-flecha"/></svg>Volver al inicio</a>
     <p class="sobretitulo" style="margin-top:32px">Legal</p>
     <h1>Política de privacidad</h1>
-    <p class="fecha">Última actualización: 4 de diciembre de 2026</p>
+    <p class="fecha">Última actualización: 17 de diciembre de 2026</p>
 
-    <div class="resumen"><p><strong>En resumen:</strong> HF Mirror funciona solo en tu PC. No tiene cuentas, no recoge datos de uso y no envía a internet nada de tu teléfono. Esta página tampoco usa cookies ni contadores de visitas.</p></div>
+    <div class="resumen"><p><strong>En resumen:</strong> HF Mirror funciona solo en tu PC. No tiene cuentas, no recoge datos de uso y no envía a internet nada de tu teléfono. Esta página tampoco usa cookies ni contadores de visitas. Y no tienes que creernos: el código es abierto y está en <a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">GitHub</a>.</p></div>
 
     <h2>Quiénes somos</h2>
     <p>HF Mirror y esta página son de <strong>Hermanos Florez Dev S.A.S.</strong> (en adelante, «nosotros»). Puedes escribirnos desde <a href="https://hermanosflorez.com" rel="noopener">hermanosflorez.com</a>.</p>
@@ -61,6 +75,7 @@
       <li>La imagen, el sonido, las grabaciones, las capturas, los archivos, las fotos y lo que copias en el portapapeles van <strong>solo entre tu PC y tu teléfono</strong>, por cable o por tu red Wi-Fi. Nunca pasan por nuestros servidores.</li>
       <li>Tus ajustes se guardan en tu PC, en <code>%APPDATA%\HF Mirror</code>. Las grabaciones y capturas se guardan en la carpeta que elijas.</li>
       <li>No tiene cuentas, ni registro, ni anuncios, ni mide cómo lo usas.</li>
+      <li>El código es abierto (licencia Apache 2.0): cualquiera puede revisar que hace exactamente lo que dice esta página.</li>
       <li>Al desinstalarlo, puedes borrar también tus ajustes. Las grabaciones y capturas no se borran: son tuyas.</li>
     </ul>
 
@@ -72,15 +87,25 @@
     <ul>
       <li>No tiene formularios, anuncios, contadores de visitas ni botones de redes que te rastreen. Las fuentes y las imágenes están en nuestro propio servidor.</li>
       <li>Como cualquier sitio, el servidor que aloja la página puede guardar por un tiempo limitado registros técnicos (dirección IP, navegador, página visitada y hora). Solo se usan para mantener el sitio seguro y funcionando.</li>
-      <li>Los enlaces a Instagram, TikTok, YouTube y Facebook te llevan a esas redes. Allí se aplican sus propias políticas.</li>
+      <li>Los enlaces a GitHub, Instagram, TikTok, YouTube y Facebook te llevan a esos sitios. Esta página no carga nada de ellos hasta que haces clic, y allí se aplican sus propias políticas.</li>
+    </ul>
+
+    <h2>GitHub y el código abierto</h2>
+    <ul>
+      <li>El código de HF Mirror y sus versiones se publican en <a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">GitHub</a>. Si descargas desde allí, ves el código o participas en el proyecto, GitHub aplica su propia <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">declaración de privacidad</a>.</li>
+      <li>Lo que escribas en un <em>issue</em>, un comentario o un <em>pull request</em> es <strong>público</strong>. No pongas datos personales, números de serie, direcciones IP ni capturas con contenido de tu teléfono.</li>
+      <li>Si la app se cierra por un error, guarda un archivo de fallo (<code>.dmp</code>) en tu PC, en <code>%APPDATA%\HF Mirror\fallos</code>. Ese archivo no se envía solo. Si decides adjuntarlo a un reporte, ten en cuenta que puede contener datos de tu PC.</li>
+      <li>Para reportar un problema de seguridad, no uses un <em>issue</em> público: escribe a <a href="mailto:contacto@hermanosflorez.com">contacto@hermanosflorez.com</a>.</li>
     </ul>
 
     <h2 id="cookies">Cookies</h2>
-    <p>Esta página <strong>no usa cookies</strong>. Lo único que guardamos, dentro de tu propio navegador, es tu respuesta al aviso de cookies (aceptar o rechazar), para no volver a preguntarte. No sale de tu navegador.</p>
+    <p>Esta página <strong>no usa cookies</strong>. Lo único que guardamos, dentro de tu propio navegador (en su almacenamiento local, no en una cookie), es tu respuesta al aviso de cookies (aceptar o rechazar) y, si lo cambias, el idioma que elegiste, para no volver a preguntarte. No sale de tu navegador.</p>
+    <p>La página se muestra en el idioma de tu navegador (español o inglés) hasta que elijas otro con el botón de idioma.</p>
+    <p>Los sitios a los que enlazamos, como GitHub o las redes sociales, pueden usar sus propias cookies cuando los visitas. Eso ya no depende de esta página.</p>
     <p>Si algún día agregamos algo para medir visitas, solo se activará si aceptas. Puedes cambiar tu respuesta cuando quieras: <button type="button" class="boton boton-chico" data-cookies style="display:inline-flex;margin-left:4px;cursor:pointer;background:none;font-family:inherit">Cambiar preferencias de cookies</button></p>
 
     <h2>Tus derechos</h2>
-    <p>Puedes pedirnos saber qué datos tuyos tenemos, corregirlos o borrarlos. Como el programa no recoge datos personales, lo normal es que no tengamos ninguno. Escríbenos desde <a href="https://hermanosflorez.com" rel="noopener">hermanosflorez.com</a> y te respondemos.</p>
+    <p>Puedes pedirnos saber qué datos tuyos tenemos, corregirlos o borrarlos. Como el programa no recoge datos personales, lo normal es que no tengamos ninguno. Escríbenos desde <a href="https://hermanosflorez.com" rel="noopener">hermanosflorez.com</a> o a <a href="mailto:contacto@hermanosflorez.com">contacto@hermanosflorez.com</a> y te respondemos.</p>
 
     <h2>Menores de edad</h2>
     <p>HF Mirror no pide ni guarda datos de nadie, tampoco de menores.</p>
@@ -102,6 +127,7 @@
     <div class="redes">
       <p>Síguenos como <b>@hermanosflorezdev</b></p>
       <div class="redes-fila">
+        <a href="https://github.com/hermanosflorezdev/hf-mirror" aria-label="GitHub" rel="noopener" target="_blank"><svg class="ico"><use href="#r-github"/></svg></a>
         <a href="https://www.instagram.com/hermanosflorezdev" aria-label="Instagram" rel="noopener" target="_blank"><svg class="ico"><use href="#r-instagram"/></svg></a>
         <a href="https://www.tiktok.com/@hermanosflorezdev" aria-label="TikTok" rel="noopener" target="_blank"><svg class="ico"><use href="#r-tiktok"/></svg></a>
         <a href="https://www.youtube.com/@hermanosflorezdev" aria-label="YouTube" rel="noopener" target="_blank"><svg class="ico"><use href="#r-youtube"/></svg></a>
@@ -110,9 +136,10 @@
     </div>
   </div>
   <div class="caja pie-legal">
-    <p>HF Mirror usa programas libres: scrcpy (Apache 2.0), FFmpeg (LGPL 3) y ADB del Android Open Source Project (Apache 2.0). Sus licencias vienen con el programa, en Ajustes › Acerca de.</p>
+    <p>HF Mirror es de código abierto, con licencia Apache 2.0. El código está en <a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">GitHub</a>.</p>
+    <p>Usa programas libres: scrcpy (Apache 2.0), FFmpeg (LGPL 3) y ADB del Android Open Source Project (Apache 2.0). Sus licencias vienen con el programa, en Ajustes › Acerca de.</p>
     <p>Android es una marca de Google LLC. Windows es una marca de Microsoft Corporation. HF Mirror no está afiliado a ellas.</p>
-    <p class="pie-enlaces"><span>© 2026 Hermanos Florez Dev S.A.S.</span><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos de uso</a><button type="button" data-cookies>Cookies</button></p>
+    <p class="pie-enlaces"><span>© 2026 Hermanos Florez Dev S.A.S.</span><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos de uso</a><a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">Código fuente</a><a href="en/privacy.html" hreflang="en" lang="en" data-idioma="en">English</a><button type="button" data-cookies>Cookies</button></p>
   </div>
 </footer>
 </body>

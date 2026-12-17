@@ -216,6 +216,16 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; color
   .cookies-botones .boton { flex: 1; }
 }
 
+/* Código abierto */
+.rejilla-3 { grid-template-columns: repeat(3, 1fr); }
+.acciones.centro { justify-content: center; margin-top: 40px; }
+.cierre .acciones.centro { margin-top: 0; }
+.descarga-extra { margin-top: 12px; color: var(--texto2); font-size: 14px; }
+.descarga-extra a, .preguntas details p a, .pie-legal p:not(.pie-enlaces) a { color: var(--menta); }
+.cabecera .boton-github { padding: 0 14px; }
+.cabecera .boton-idioma { padding: 0 12px; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.cabecera .boton-idioma .ico { width: 18px; height: 18px; }
+
 /* Páginas legales */
 .legal { padding: 64px 0 96px; }
 .legal h1 { margin: 12px 0 0; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; }
@@ -237,20 +247,25 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; color
 .cabecera .marca { flex: none; }
 
 /* Pantallas medianas y chicas */
+@media (max-width: 1180px) {
+  .menu { display: none; }
+  .cabecera .boton-idioma { margin-left: auto; }
+  .cabecera-fila { gap: 12px; }
+}
 @media (max-width: 1020px) {
   .portada-fila, .privacidad-fila { grid-template-columns: minmax(0, 1fr); }
   .portada-texto, .escena { min-width: 0; }
   .escena { margin-top: 16px; }
   .rejilla { grid-template-columns: repeat(2, 1fr); }
+  .rejilla.rejilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cifras-fila { grid-template-columns: repeat(2, 1fr); }
   .cifras-fila div:nth-child(3) { border-left: 0; padding-left: 0; }
   .cifras-fila div:nth-child(n+3) { border-top: 1px solid var(--linea); }
-  .menu { display: none; }
-  .cabecera .boton { margin-left: auto; }
 }
 @media (max-width: 680px) {
   .portada { padding-top: 48px; }
-  .destacadas, .rejilla, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .destacadas, .rejilla, .rejilla.rejilla-3, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .cierre .acciones .boton { flex: 1 1 100%; }
   .rec span:not(.rec-punto):not(.rec-boton) { display: none; }
   .rec b { white-space: nowrap; }
   .acciones .boton { flex: 1 1 100%; }
@@ -266,7 +281,15 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; color
 @media (max-width: 480px) {
   .cabecera .boton-chico .extra { display: none; }
   .cabecera .boton-chico { padding: 0 14px; }
+  .cabecera .boton-github { display: none; }
+  .cabecera .boton-idioma { width: 44px; padding: 0; }
+  .cabecera .boton-idioma .ico { display: none; }
+  .cabecera-fila { gap: 8px; }
   .marca { font-size: 18px; }
+}
+@media (max-width: 370px) {
+  .cabecera .boton-idioma { display: none; }
+  .cabecera .boton-principal { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

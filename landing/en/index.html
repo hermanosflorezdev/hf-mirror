@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var k="hfmirror-idioma",e=null;try{e=localStorage.getItem(k)}catch(x){}if(!e){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;if(/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();e=l.slice(0,2)==="es"?"es":"en"}if(e!=="en")location.replace("../"+location.hash)})();</script>
+<link rel="alternate" hreflang="es" href="https://hfmirror.hermanosflorez.com/">
+<link rel="alternate" hreflang="en" href="https://hfmirror.hermanosflorez.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://hfmirror.hermanosflorez.com/en/">
+<title>HF Mirror · Your Android phone on your PC, free</title>
+<meta name="description" content="View, control and record your Android phone's screen from Windows. Smooth, over cable or Wi-Fi, no internet needed, free and open source. By Hermanos Florez Dev.">
+<meta name="theme-color" content="#0E1014">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HF Mirror · Your phone on your PC">
+<meta property="og:description" content="View, control and record your Android from Windows. Smooth, no internet needed, free and open source.">
+<meta property="og:url" content="https://hfmirror.hermanosflorez.com/en/">
+<meta property="og:image" content="https://hfmirror.hermanosflorez.com/recursos/hf-mirror-compartir.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<link rel="canonical" href="https://hfmirror.hermanosflorez.com/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../recursos/hf-mirror-icono.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../recursos/hf-mirror.ico">
+<link rel="apple-touch-icon" href="../recursos/hf-mirror-icono-512.png">
+<link rel="preload" href="../recursos/Inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../estilos.css?v=5">
+<script src="../cookies.js?v=5" defer></script>
+</head>
+<body>
+
+<!-- Iconos de trazo, como en la app -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-espejo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></symbol>
+    <symbol id="i-grabar" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-captura" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-portapapeles" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-archivos" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-fotos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></symbol>
+    <symbol id="i-apk" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+    <symbol id="i-varios" viewBox="0 0 24 24"><rect x="3" y="4" width="9" height="15" rx="2"/><rect x="14" y="7" width="7" height="13" rx="2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+    <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-nube-no" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.2 9.3 4.5 4.5 0 0 0 7 18zM3 3l18 18"/></symbol>
+    <symbol id="i-usuario-no" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M3 3l18 18"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M9 3h6v6H9zM7 9h10v5a5 5 0 0 1-10 0zM12 19v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 6.5 8 12 8zM12 8s1.5-5 4-4.5S17.5 8 12 8z"/></symbol>
+    <symbol id="i-galleta" viewBox="0 0 24 24"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 4 3.5 3 3 0 0 0 4 4 3 3 0 0 0 1.5 2z"/><path d="M8.5 9.5h.01M15.5 15h.01M10 15.5h.01M12 12h.01"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <!-- Redes -->
+    <symbol id="i-idioma" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="r-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="r-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="r-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.8 2.3 4.6 5 4.8"/></symbol>
+    <symbol id="r-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+    <symbol id="r-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol>
+  </defs>
+</svg>
+
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header class="cabecera">
+  <div class="caja cabecera-fila">
+    <a class="marca" href="#" aria-label="HF Mirror, home">
+      <img src="../recursos/hf-mirror-simbolo.svg" alt="" width="32" height="32">
+      <span><b>HF</b> Mirror</span>
+    </a>
+    <nav class="menu" aria-label="Sections">
+      <a href="#funciones">Features</a>
+      <a href="#privacidad">Privacy</a>
+      <a href="#codigo">Open source</a>
+      <a href="#empezar">Get started</a>
+      <a href="#preguntas">FAQ</a>
+    </nav>
+    <a class="boton boton-chico boton-idioma" href="../" hreflang="es" lang="es" data-idioma="es" aria-label="Versión en español" title="Español">
+      <svg class="ico"><use href="#i-idioma"/></svg><span>ES</span>
+    </a>
+    <a class="boton boton-chico boton-github" href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank" aria-label="Code on GitHub">
+      <svg class="ico"><use href="#r-github"/></svg><span class="extra">GitHub</span>
+    </a>
+    <a class="boton boton-principal boton-chico" href="#descargar">
+      <svg class="ico"><use href="#i-descargar"/></svg><span>Download<span class="extra"> free</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- Portada -->
+  <section class="portada">
+    <div class="caja portada-fila">
+      <div class="portada-texto">
+        <p class="etiqueta"><svg class="ico"><use href="#i-regalo"/></svg>100% free · Open source · No accounts</p>
+        <h1>Your phone<br>on your <span class="menta">PC.</span></h1>
+        <p class="lema">Smooth, over cable or Wi-Fi, no internet needed.</p>
+        <p class="bajada">View, control and record your Android screen from Windows, with your mouse and keyboard. Move files, photos and text between them. Nothing to install on the phone.</p>
+        <div class="acciones">
+          <a class="boton boton-principal boton-grande" href="#descargar">
+            <svg class="ico"><use href="#i-windows"/></svg>Download for Windows
+          </a>
+          <a class="boton boton-grande" href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">
+            <svg class="ico"><use href="#r-github"/></svg>View the code
+          </a>
+        </div>
+        <ul class="sellos">
+          <li><svg class="ico"><use href="#i-check"/></svg>Windows 10 and 11</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Android 5 or later</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Open source (Apache 2.0)</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>In English and Spanish</li>
+        </ul>
+      </div>
+
+      <!-- Ventana del teléfono, como en la app -->
+      <div class="escena" aria-hidden="true">
+        <div class="ventana">
+          <div class="ventana-titulo">
+            <span class="punto-vivo"></span>
+            <b>My phone</b>
+            <span class="pastilla">60 fps · 31 ms</span>
+            <span class="controles"><i></i><i></i><i></i></span>
+          </div>
+          <div class="rec">
+            <span class="rec-punto"></span><b>REC 00:42</b><span>1080p · 60 fps · touches shown</span><span class="rec-boton">Stop</span>
+          </div>
+          <div class="ventana-cuerpo">
+            <div class="pantalla">
+              <div class="p-barra"><span>9:41</span><span class="p-iconos"><i></i><i></i><i></i></span></div>
+              <div class="p-saludo">
+                <div class="p-avatar"></div>
+                <div><div class="p-linea l70"></div><div class="p-linea l40 tenue"></div></div>
+              </div>
+              <div class="p-tarjeta grande"><div class="p-onda"></div></div>
+              <div class="p-fila"><div class="p-chip"></div><div class="p-linea l60"></div></div>
+              <div class="p-fila"><div class="p-chip azul"></div><div class="p-linea l50"></div></div>
+              <div class="p-fila"><div class="p-chip lila"></div><div class="p-linea l70"></div></div>
+              <div class="p-fila"><div class="p-chip ambar"></div><div class="p-linea l40"></div></div>
+              <div class="toque t1"></div>
+              <div class="toque t2"></div>
+              <div class="p-inicio"></div>
+            </div>
+            <div class="lateral">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              <hr>
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg>
+              <svg viewBox="0 0 24 24"><use href="#i-captura"/></svg>
+              <hr>
+              <span class="lateral-rec"></span>
+            </div>
+          </div>
+        </div>
+        <div class="flotante f1"><svg class="ico"><use href="#i-portapapeles"/></svg><span><b>Copied</b> to all</span></div>
+        <div class="flotante f2"><svg class="ico"><use href="#i-archivos"/></svg><span><b>3 photos</b> in Gallery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cifras -->
+  <section class="cifras" aria-label="In numbers">
+    <div class="caja cifras-fila">
+      <div><b>~30 ms</b><span>of delay: it feels like the real phone</span></div>
+      <div><b>60 fps</b><span>steady, and up to 120 if your phone supports it</span></div>
+      <div><b>0</b><span>pieces of your data sent to the internet</span></div>
+      <div><b>$0</b><span>free, no trials and no paid versions</span></div>
+    </div>
+  </section>
+
+  <!-- Funciones -->
+  <section class="seccion" id="funciones">
+    <div class="caja">
+      <div class="titulo-seccion">
+        <p class="sobretitulo">Features</p>
+        <h2>Everything on your phone, on the big screen.</h2>
+        <p>A separate window with your phone and its buttons on the side. Click to tap, type with your keyboard and use the wheel to scroll.</p>
+      </div>
+
+      <div class="destacadas">
+        <article class="destacada">
+          <div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-espejo"/></svg></div>
+          <h3>Smooth live mirroring</h3>
+          <p>Your screen on the PC with about 30 ms of delay. Choose the quality: Smooth (720p), Balanced (1080p) or Maximum (native, up to 120 fps).</p>
+        </article>
+        <article class="destacada">
+          <div class="icono-caja rojo-fondo"><svg class="ico"><use href="#i-grabar"/></svg></div>
+          <h3>Record without losing smoothness</h3>
+          <p>Record to MP4 or MKV with the phone's sound (Android 11+) and visible touches. The video is not re-encoded, so the live view stays just as smooth.</p>
+        </article>
+      </div>
+
+      <div class="rejilla">
+        <article class="funcion">
+          <div class="icono-caja azul-fondo"><svg class="ico"><use href="#i-mouse"/></svg></div>
+          <h3>Mouse and keyboard</h3>
+          <p>A click is a tap, the wheel scrolls and right-click is Back. Type with accents and special characters.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja azul-fondo"><svg class="ico"><use href="#i-captura"/></svg></div>
+          <h3>Screenshots</h3>
+          <p>Save an image of the screen; it is also copied so you can paste it anywhere.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja lila-fondo"><svg class="ico"><use href="#i-portapapeles"/></svg></div>
+          <h3>Shared clipboard</h3>
+          <p>Copy on the PC and paste on the phone, or the other way around. With several phones, what you copy reaches all of them.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-archivos"/></svg></div>
+          <h3>Files</h3>
+          <p>A dual PC and phone explorer. Drag files onto the window and they are sent automatically.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja ambar-fondo"><svg class="ico"><use href="#i-fotos"/></svg></div>
+          <h3>Photos and videos</h3>
+          <p>Browse your gallery and copy to the PC in original quality, without going through the cloud.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-apk"/></svg></div>
+          <h3>Install apps</h3>
+          <p>Drop an .apk file onto the window and it gets installed. Great for testing your apps.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-wifi"/></svg></div>
+          <h3>Wireless</h3>
+          <p>Connect over your Wi-Fi with a QR code. It works on your network, no internet needed.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja ambar-fondo"><svg class="ico"><use href="#i-varios"/></svg></div>
+          <h3>Several phones</h3>
+          <p>One window for each phone or tablet, and each one is recorded separately.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja azul-fondo"><svg class="ico"><use href="#i-info"/></svg></div>
+          <h3>Phone info</h3>
+          <p>Battery, temperature, free space, Android version and installed apps.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja lila-fondo"><svg class="ico"><use href="#i-teclado"/></svg></div>
+          <h3>Custom shortcuts</h3>
+          <p><kbd>Ctrl</kbd> <kbd>R</kbd> record, <kbd>Ctrl</kbd> <kbd>S</kbd> screenshot, <kbd>F11</kbd> full screen. You can change them.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja azul-fondo"><svg class="ico"><use href="#i-rayo"/></svg></div>
+          <h3>Screen off</h3>
+          <p>Turn off the phone's screen while you use it from the PC and save battery.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-mas"/></svg></div>
+          <h3>And more</h3>
+          <p>Always on top, rotation, volume, full screen and start with Windows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacidad -->
+  <section class="seccion privacidad" id="privacidad">
+    <div class="caja privacidad-fila">
+      <div class="titulo-seccion izquierda">
+        <p class="sobretitulo">Privacy</p>
+        <h2>Your phone never leaves your desk.</h2>
+        <p>HF Mirror runs only on your PC. What you see, record and copy stays with you.</p>
+      </div>
+      <ul class="garantias">
+        <li><div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-nube-no"/></svg></div><div><h3>No servers, no cloud</h3><p>Everything happens between your PC and your phone, over a cable or your network.</p></div></li>
+        <li><div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-usuario-no"/></svg></div><div><h3>No accounts, no sign-up</h3><p>Install it and use it. No email or password required.</p></div></li>
+        <li><div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-candado"/></svg></div><div><h3>No tracking</h3><p>It collects no usage data. The only thing it checks online is whether there is a new version, and you can turn that off.</p></div></li>
+        <li><div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-telefono"/></svg></div><div><h3>Nothing to install on the phone</h3><p>Just turn on USB debugging. When you disconnect, the phone is left as it was.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Codigo abierto -->
+  <section class="seccion" id="codigo">
+    <div class="caja">
+      <div class="titulo-seccion">
+        <p class="sobretitulo">Open source</p>
+        <h2>All the code, in plain sight.</h2>
+        <p>HF Mirror is open source, under the Apache 2.0 License. You don't have to take our word for it: you can check how it works, build it yourself or help us improve it.</p>
+      </div>
+      <div class="rejilla rejilla-3">
+        <article class="funcion">
+          <div class="icono-caja menta-fondo"><svg class="ico"><use href="#i-codigo"/></svg></div>
+          <h3>Review it</h3>
+          <p>Every line is published. See for yourself that the app does not send your data anywhere.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja azul-fondo"><svg class="ico"><use href="#i-windows"/></svg></div>
+          <h3>Build it</h3>
+          <p>A script downloads the parts from other projects at pinned versions and verifies every file before using it.</p>
+        </article>
+        <article class="funcion">
+          <div class="icono-caja lila-fondo"><svg class="ico"><use href="#i-mas"/></svg></div>
+          <h3>Help improve it</h3>
+          <p>Report bugs, suggest ideas or pick one of the tasks marked for newcomers. Contributions in English or Spanish are welcome.</p>
+        </article>
+      </div>
+      <div class="acciones centro">
+        <a class="boton boton-principal boton-grande" href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">
+          <svg class="ico"><use href="#r-github"/></svg>View on GitHub
+        </a>
+        <a class="boton boton-grande" href="https://github.com/hermanosflorezdev/hf-mirror/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" rel="noopener" target="_blank">Good first issues</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo empezar -->
+  <section class="seccion" id="empezar">
+    <div class="caja">
+      <div class="titulo-seccion">
+        <p class="sobretitulo">Get started</p>
+        <h2>Ready in three steps.</h2>
+      </div>
+      <ol class="pasos">
+        <li>
+          <span class="numero">1</span>
+          <h3>Download and install</h3>
+          <p>Open the installer. It does not need administrator rights and creates a shortcut.</p>
+        </li>
+        <li>
+          <span class="numero">2</span>
+          <h3>Turn on debugging</h3>
+          <p>On the phone: Settings › About phone › tap "Build number" 7 times. Then turn on "USB debugging" in Developer options.</p>
+        </li>
+        <li>
+          <span class="numero">3</span>
+          <h3>Connect</h3>
+          <p>With a data cable, accept the prompt on the phone. Without a cable, scan the QR code HF Mirror shows you (Android 11+).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Descargar -->
+  <section class="seccion" id="descargar">
+    <div class="caja">
+      <div class="descarga">
+        <img src="../recursos/hf-mirror-icono.svg" alt="" width="96" height="96">
+        <div class="descarga-texto">
+          <h2>Download HF Mirror for free</h2>
+          <p>Version 1.1.0 · 64-bit Windows 10 (1809) and 11 · 47 MB</p>
+          <p class="pequeno">The app lets you know when there is a new version. It is in English and Spanish and follows your Windows language.</p>
+        </div>
+        <a class="boton boton-principal boton-grande" href="https://hermanosflorez.com/hfmirror/HFMirror-Setup-1.1.0.exe" download>
+          <svg class="ico"><use href="#i-descargar"/></svg>Download
+        </a>
+      </div>
+      <details class="verificar">
+        <summary>Check that the file is the original</summary>
+        <p>In PowerShell, type <code>Get-FileHash HFMirror-Setup-1.1.0.exe</code>. The result must be:</p>
+        <code class="hash">c734426543521c6caabcdee0eb61cc0906c51d6655ff6bb3ae19105580029e2e</code>
+      </details>
+      <p class="descarga-extra">The same installer is on <a href="https://github.com/hermanosflorezdev/hf-mirror/releases/latest" rel="noopener" target="_blank">GitHub Releases</a>, together with the source code of each version.</p>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="seccion" id="preguntas">
+    <div class="caja angosta">
+      <div class="titulo-seccion">
+        <p class="sobretitulo">FAQ</p>
+        <h2>What people ask us most.</h2>
+      </div>
+      <div class="preguntas">
+        <details open>
+          <summary>Is it really free?</summary>
+          <p>Yes. No ads, no paid version and no trial period. We make it for our clients and for anyone who needs it.</p>
+        </details>
+        <details>
+          <summary>Is it open source?</summary>
+          <p>Yes. All the code is on <a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">GitHub</a> under the Apache 2.0 License: you can review it, build it, change it and suggest improvements. The HF Mirror name and logo are still ours: if you publish a modified version, use a different name.</p>
+        </details>
+        <details>
+          <summary>Is the app in English?</summary>
+          <p>Yes. Since version 1.1.0 the app is in English and Spanish. It follows your Windows language, and you can change it in Settings › General › Language.</p>
+        </details>
+        <details>
+          <summary>Windows says "Windows protected your PC". What do I do?</summary>
+          <p>It appears with new programs that Windows does not know yet. Click "More info" and then "Run anyway". If you like, first check that the file is the original, with the code in the Download section.</p>
+        </details>
+        <details>
+          <summary>Do I need the internet?</summary>
+          <p>No. It works over a USB cable or your Wi-Fi network, without internet. It only uses it, if you want, to check for a new version.</p>
+        </details>
+        <details>
+          <summary>Does it install anything on my phone?</summary>
+          <p>No. It uses Android's USB debugging. While in use, a small temporary program runs and deletes itself when you disconnect.</p>
+        </details>
+        <details>
+          <summary>Does it work with my phone brand?</summary>
+          <p>With Android 5 or later: Samsung, Xiaomi, POCO, Redmi, Motorola and others. On Xiaomi, to control it with the mouse, also turn on "USB debugging (Security settings)".</p>
+        </details>
+        <details>
+          <summary>Does it record the phone's sound?</summary>
+          <p>Yes, on Android 11 or later. On Android 13 or later you keep hearing it on the phone while you record.</p>
+        </details>
+        <details>
+          <summary>What about iPhone?</summary>
+          <p>No. Apple does not allow the iPhone to be controlled this way from Windows.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre">
+    <div class="caja cierre-caja">
+      <img src="../recursos/hf-mirror-simbolo.svg" alt="" width="72" height="72">
+      <h2>Your phone on your PC, in a minute.</h2>
+      <div class="acciones centro">
+        <a class="boton boton-principal boton-grande" href="#descargar"><svg class="ico"><use href="#i-windows"/></svg>Download free</a>
+        <a class="boton boton-grande" href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank"><svg class="ico"><use href="#r-github"/></svg>Code on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="caja pie-fila">
+    <div class="pie-marca">
+      <a class="marca" href="#" aria-label="HF Mirror, home">
+        <img src="../recursos/hf-mirror-simbolo.svg" alt="" width="28" height="28">
+        <span><b>HF</b> Mirror</span>
+      </a>
+      <p>Made by <a class="empresa" href="https://hermanosflorez.com" rel="noopener" target="_blank">Hermanos Florez Dev S.A.S.</a></p>
+    </div>
+    <div class="redes">
+      <p>Follow us as <b>@hermanosflorezdev</b></p>
+      <div class="redes-fila">
+        <a href="https://github.com/hermanosflorezdev/hf-mirror" aria-label="GitHub" rel="noopener" target="_blank"><svg class="ico"><use href="#r-github"/></svg></a>
+        <a href="https://www.instagram.com/hermanosflorezdev" aria-label="Instagram" rel="noopener" target="_blank"><svg class="ico"><use href="#r-instagram"/></svg></a>
+        <a href="https://www.tiktok.com/@hermanosflorezdev" aria-label="TikTok" rel="noopener" target="_blank"><svg class="ico"><use href="#r-tiktok"/></svg></a>
+        <a href="https://www.youtube.com/@hermanosflorezdev" aria-label="YouTube" rel="noopener" target="_blank"><svg class="ico"><use href="#r-youtube"/></svg></a>
+        <a href="https://www.facebook.com/hermanosflorezdev" aria-label="Facebook" rel="noopener" target="_blank"><svg class="ico"><use href="#r-facebook"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="caja pie-legal">
+    <p>HF Mirror is open source, under the Apache 2.0 License. The code is on <a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">GitHub</a>.</p>
+    <p>It uses free software: scrcpy (Apache 2.0), FFmpeg (LGPL 3) and ADB from the Android Open Source Project (Apache 2.0). Their licenses come with the app, in Settings › About.</p>
+    <p>Android is a trademark of Google LLC. Windows is a trademark of Microsoft Corporation. HF Mirror is not affiliated with them.</p>
+    <p class="pie-enlaces"><span>© 2026 Hermanos Florez Dev S.A.S.</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="https://github.com/hermanosflorezdev/hf-mirror" rel="noopener" target="_blank">Source code</a><a href="../" hreflang="es" lang="es" data-idioma="es">Español</a><button type="button" data-cookies>Cookies</button></p>
+  </div>
+</footer>
+
+</body>
+</html>
