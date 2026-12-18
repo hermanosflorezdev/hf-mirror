@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest an idea or improvement for HF Mirror.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! You can write in English or Spanish.
+        HF Mirror is 100% local: no servers, no accounts and no telemetry. Ideas that need any of these can't be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Tell us what you are trying to do and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you imagine it working.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+  - type: input
+    id: version
+    attributes:
+      label: HF Mirror version
+      placeholder: "1.1.0"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: input
+    id: phone
+    attributes:
+      label: Phone brand, model and Android version
+      description: If the idea is about a specific phone.
+      placeholder: "Xiaomi Redmi Note 13, Android 14 (HyperOS)"
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to work on this myself.
